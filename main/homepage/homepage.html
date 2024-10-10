@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Quest</title>
+    <link rel="stylesheet" href="../css/homePageStyle.css">
+     <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <script src="../homepage/homepage.js" defer></script>
+</head>
+<body>
+    <!-- Header Section -->
+     <div class = "topBar">
+        <header>
+            <div class="title-section">
+                <h1><a href="../homepage/homepage.html">KitchenQuest</a></h1>
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Search for recipes..." class="search-bar">
+                <button class="search-btn">Search</button>
+            </div>
+            <a href="../user_profile/user_profile.html" class="user-info-link">
+                <div class="user-info">
+                    <div class="user-photo-container">
+                        <img src="../images/place_holder_Image.png" alt="User Photo" class="user-photo">
+                    </div>
+                    <span class="user-name">User Name</span>
+                </div>
+            </a>
+        </header>
+    
+        <!-- Navigation Tabs -->
+        <nav>
+            <div class="tabs">
+                <a href="../finder/finder.html">Finder</a> <!--class="active" -> add when said tab is active-->
+                <a href="../calendar/calendar.html">Calendar</a>
+                <a href="../favorites/favorites.html">Favorites</a>
+                <a href="../add-recipes/add-recipes.html">Add Recipes</a>
+                <a href="../cooking101/cooking101.html">Cooking 101</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Section -->
+    <main>
+        <!-- Weekly Calendar -->
+        <section class="weekly-calendar">
+            <h2>Weekly Calendar</h2>
+            <div class="calendar-snippet">
+                <p>Snippet of recipes for each day of the week</p>
+            </div>
+        </section>
+
+        <!-- Saved Recipes -->
+        <section class="saved-recipes">
+            <h2>Saved Recipes</h2>
+            <div class="recipe-cards">
+                <div class="recipe-card">Recipe 1</div>
+                <div class="recipe-card">Recipe 2</div>
+                <div class="recipe-card">Recipe 3</div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+
