@@ -5,11 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Kitchen Quest</title>
-    <link rel="stylesheet" href="../../css/signUpStyles.css"> <!-- Linking the CSS file -->
+    <link rel="stylesheet" href="../css/signUpStyles.css"> <!-- Linking the CSS file -->
 </head>
 
+<script type="text/javascript" src="signUp.js"></script>
+
 <body>
-    <form action="" method="post"></form>
+    <form action="../homepage/homepage.html" method="get" onsubmit="return vaildate(this);">
     <div class="signup-container">
         <div class="signup-box">
             <div class="decorations">
@@ -21,10 +23,13 @@
             <h1 class="logo">Kitchen Quest</h1>
             <p class="subtitle">Recipe Finder</p>
 
-            <input type="text" class="input-field" placeholder="Username" required>
-            <input type="email" class="input-field" placeholder="Email" required>
-            <input type="password" class="input-field" placeholder="Password" required>
-            <button type="submit" class="signup-btn">Sign Up</button>
+            <input type="text" class="input-field"   name="username" id="signUpUsername" placeholder="Username" required>
+            
+            <input type="email" class="input-field" name="email" id="signUpEmail" placeholder="Email" required>
+            
+            <input type="password" class="input-field" name="password" id="signUpPassword" placeholder="Password" required>
+            
+            <input type="submit" class="signup-btn" value = "Sign Up">
         </div>
     </div>
     </form>

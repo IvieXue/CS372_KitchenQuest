@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../css/loginStyles.css">
+    <link rel="stylesheet" href="../css/loginStyles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
         rel="stylesheet">
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="login.js"></script>
 
 <body>
-    <form action="" method="post">
+    <form action="../homepage/homepage.html" method="get" onsubmit="return vaildate(this);">
         <div class="container">
             <div class="mystical-border">
                 <div class="header">
@@ -22,10 +22,13 @@
                     <p>Recipe Finder</p>
                 </div>
                 <div class="login-form">
-                    <input type="text" placeholder="Username" class="input-field">
-                    <input type="password" placeholder="Password" class="input-field">  
+                    <input type="text" placeholder="Username" class="input-field" name="username" id="logInUsername">
+                    
+                    <input type="password" placeholder="Password" class="input-field" name="password" id="loginPassword">  
+                    
                     <input type="submit" class="login-button" value="Log In">
-                    <button type="button" class="login-button" onclick="redirect()">Sign Up</button>
+                    
+                    <button type="button" class="login-button" name="signUpBtn" id="logInSignUpBtn" onclick="redirect()">Sign Up</button>
                 </div>
             </div>
             <div class="decorations">
