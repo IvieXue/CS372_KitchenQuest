@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KitchenQuest</title>
+    <link rel="stylesheet" href="../css/add-recipes-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <script src="add-recipes.js" defer></script>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div class="topBar">
+        <header>
+            <div class="title-section">
+                <h1><a href="../homepage/homepage.html">KitchenQuest</a></h1>
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Search for recipes..." class="search-bar">
+                <button class="search-btn">Search</button>
+            </div>
+            <a href="../user_profile/user_profile.html" class="user-info-link">
+                <div class="user-info">
+                    <div class="user-photo-container">
+                        <img src="../images/place_holder_Image.png" alt="User Photo" class="user-photo">
+                    </div>
+                    <span class="user-name">User Name</span>
+                </div>
+            </a>
+        </header>
+        <!-- Navigation Tabs -->
+        <nav>
+            <div class="tabs">
+                <a href="../finder/finder.html">Finder</a> <!--class="active" -> add when said tab is active-->
+                <a href="../calendar/calendar.html">Calendar</a>
+                <a href="../favorites/favorites.html">Favorites</a>
+                <a href="../add-recipes/add-recipes.html" class="active">Add Recipes</a>
+                <a href="../cooking101/cooking101.html">Cooking 101</a>
+            </div>
+        </nav>
+    </div>
+    <main>
+        <!-- Recipe Section -->
+        <section class="new-recipe">
+            <h2>Create a New Recipe</h2>
+            <form action="" method="POST">
+                <fieldset id="meal-details">
+                    <legend>Details</legend>
+                    <!-- Recipe Name -->
+                    <label for="recipe-name">Recipe Name:</label>
+                    <input type="text" id="recipe-name" name="recipe-name" required>
+                    <!-- Servings -->
+                    <label for="servings">Servings:</label>
+                    <input type="number" id="servings" name="servings" required>
+                    <!-- Prep and Cook Time -->
+                    <label for="prep-time">Prep Time (minutes):</label>
+                    <input type="number" id="prep-time" name="prep-time" required>
+                    <label for="cook-time">Cook Time (minutes):</label>
+                    <input type="number" id="cook-time" name="cook-time" required>
+                    <!-- Difficulty Level -->
+                    <div class="info-box">
+                        Difficulty Level: <br />
+                        <label><input type="radio" name="difficulty" value="easy" /> Easy</label>
+                        <label><input type="radio" name="difficulty" value="medium" /> Medium</label>
+                        <label><input type="radio" name="difficulty" value="hard" /> Hard</label>
+                    </div>
+                    <!-- Meal Type -->
+                    <div class="info-box">
+                        Meal Type: <br />
+                        <label><input type="radio" name="meal-type" value="breakfast" /> Breakfast</label>
+                        <label><input type="radio" name="meal-type" value="lunch" /> Lunch</label>
+                        <label><input type="radio" name="meal-type" value="dinner" /> Dinner</label>
+                        <label><input type="radio" name="meal-type" value="desert" /> Desert</label>
+                    </div>
+                    <!-- Upload Image -->
+                    <div class="info-box">
+                        <label for="recipe-image">Upload Image: </label>
+                        <input type="file" id="recipe-image" name="recipe-image" accept="image/*">
+                    </div>
+                </fieldset>
+                <!-- Ingredients Section -->
+                <fieldset>
+                    <legend>Ingredients</legend>
+                    <input type="text" name="ingredientName[]" placeholder="Ingredient Name" required>
+                    <input type="number" name="ingredientQty[]" placeholder="Quantity" required>
+                    <select name="ingredientUnit[]">
+                        <option value="cup">Cup</option>
+                        <option value="tbsp">Tbsp</option>
+                        <option value="tsp">Tsp</option>
+                    </select>
+                    <button class="button" type="button" onclick="addIngredient()">Add Ingredient</button>
+                </fieldset>
+                <!-- Directions Section -->
+                <fieldset>
+                    <legend>Directions</legend>
+                    <textarea id="directions" name="directions[]" placeholder="Step 1..." required></textarea>
+                    <button class="button" type="button" onclick="addStep()">Add Step</button>
+                </fieldset>
+                <!-- Notes Section -->
+                <fieldset>
+                    <legend>Notes</legend>
+                    <textarea id="notes" name="notes" placeholder="Add Notes.."></textarea>
+                    <button class="button" type="button" onclick="addNotes()">Add Notes</button>
+                </fieldset>
+                <!-- Save/Submit Buttons -->
+                <div class="form-btn-box">
+                    <input class="button" type="submit" id="submit-recipe" name="submit-recipe" value="Add Recipe">
+                    <button class="button" type="button">Save Draft</button>
+                </div>
+            </form>
+        </section>
+        <!-- Created Recipes Section -->
+        <section class="my-recipes">
+            <h2>My Recipes</h2>
+            <div class="recipe-cards">
+                <div class="recipe-card">Recipe 1</div>
+                <div class="recipe-card">Recipe 2</div>
+                <div class="recipe-card">Recipe 3</div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>
