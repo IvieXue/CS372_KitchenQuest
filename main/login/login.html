@@ -14,7 +14,7 @@
 <script type="text/javascript" src="login.js"></script>
 
 <body>
-    <form action="../homepage/homepage.html" method="get" onsubmit="return vaildate(this);">
+    <form action="" method="POST" onsubmit="return vaildate(this);">
         <div class="container">
             <div class="mystical-border">
                 <div class="header">
@@ -22,9 +22,9 @@
                     <p>Recipe Finder</p>
                 </div>
                 <div class="login-form">
-                    <input type="text" placeholder="Username" class="input-field" name="username" id="logInUsername">
+                    <input type="text" placeholder="Username" class="input-field" name="username" id="logInUsername" required>
                     
-                    <input type="password" placeholder="Password" class="input-field" name="password" id="loginPassword">  
+                    <input type="password" placeholder="Password" class="input-field" name="password" id="loginPassword" required>  
                     
                     <input type="submit" class="login-button" value="Log In">
                     

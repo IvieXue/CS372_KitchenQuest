@@ -130,6 +130,10 @@ header {
     /* Set font for button text */
 }
 
+.search-btn:hover {
+    background-color: #D78A67; /* Set the hover color */
+}
+
 /*User section*/
 .user-info {
     position: absolute;

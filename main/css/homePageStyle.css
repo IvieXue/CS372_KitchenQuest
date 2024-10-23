@@ -83,6 +83,10 @@ header {
     font-family: 'Cinzel', serif; /* Set font for button text */
 }
 
+.search-btn:hover {
+    background-color: #D78A67; /* Set the hover color */
+}
+
 /*User section*/
 .user-info {
     position: absolute; /* Position user info absolutely within the header */
