@@ -1,5 +1,5 @@
 body {
-    background-color: #6f8a74; /* Dark, muted earthy tone */
+    background-color: #2e2d2c; /*dark background, old color: 6f8a74 Dark, muted earthy tone */
     font-family: 'Cinzel', serif;
     display: flex;
     align-items: center;
@@ -12,7 +12,7 @@ body {
 }
 
 .container {
-    background-color: #2f2d40e6;
+    background-color: #6f8a74;
     border-radius: 25px;
     padding: 40px;
     width: 400px;
@@ -22,7 +22,7 @@ body {
 }
 
 .mystical-border {
-    border: 3px solid #d6a191; /* Border color matching the wooden tones */
+    border: 3px solid #C6A03A; /* Border color matching the wooden tones */
     padding: 20px;
     border-radius: 20px;
 }
@@ -34,21 +34,21 @@ body {
 }
 
 .header p {
-    font-family: 'Shadows Into Light', cursive;
     font-size: 18px;
     margin-bottom: 30px;
     color: #d6a191; /* Pastel pink */
+    font-weight: bold;
 }
 
 .input-field {
     width: 90%;
     padding: 12px;
     margin: 10px 0;
-    border: 2px solid #d6a191; /* Pastel pink border for input fields */
+    border: none;
     border-radius: 15px;
     outline: none;
     font-size: 16px;
-    background-color: #f5e0c8;
+    background-color: #FFF3E6;
     color: #333;
 }
 
@@ -65,8 +65,8 @@ body {
 }
 
 .login-button:hover {
-    background-color: #d17692; /* Darker pastel pink on hover */
-    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.4);
+    background-color: #D78A67; /* Darker pastel pink on hover */
+   /* box-shadow: 0 0 15px #FFDE00, 0 0 30px #FFDE00;*/
 }
 
 .decorations {
