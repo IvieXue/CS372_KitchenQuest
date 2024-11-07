@@ -1,0 +1,276 @@
+/* General Styles */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cinzel', serif; /* Set the font to Cinzel for all text */
+    background-color: #242424; /* Set a dark background color */
+    color: white; /* Set text color to white for readability */
+    margin: 0; /* Remove default margin */
+    padding: 0; /* Remove default padding */
+}
+
+.topBar {
+    position: fixed; /* Set the topBar to fixed position */
+    top: 0; /* Position the navbar at the top of the page */
+    width: 100%; /* Full width */
+    margin-bottom: 30px;
+    z-index: 1000; /* Ensure it stays above other content */
+    transition: height 0.3s ease; /* Smooth transition for height */
+}
+
+h1 a {
+    text-decoration: none; /* Remove underline from the link */
+    font-size: 60px; /* Set font size for main title */
+    color: #ffffff; /* Set title color to white */
+    transition: font-size 0.3s ease; /* Smooth transition for font size */
+    
+}
+
+.header-scrolled h1 a {
+    font-size: 30px; /* Shrink title on scroll */
+}
+
+header {
+    background-color: #6f8a74; /* Use Sage Green for header background */
+    padding: 20px; /* Add padding inside the header */
+    display: flex; /* Use flexbox for layout */
+    align-items: center; /* Center items vertically */
+    position: relative; /* Position relative for absolute children */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Add a subtle shadow for depth */
+    transition: padding 0.3s ease; /* Smooth transition for padding changes */
+}
+
+.header-scrolled {
+    padding: 10px; /* Reduce padding on scroll */
+    height: 60px; /* Optional: Set a specific height */
+}
+
+.title-section {
+    align-items: center; /* Center items vertically */
+    flex: 1; /* Allow title section to grow and take up available space */
+    margin-right: 0px;
+}
+
+/* Search Section */
+.search-section {
+    display: flex; /* Align search input and button in a row */
+    align-items: center; /* Center items vertically */
+    flex-grow: 1; /* Allow the search section to grow and take available space */
+    margin-left: 20px; /* Add margin to the left for spacing */
+    margin-right: 20px; /* Add margin to the right for spacing */
+    margin-top: 20px; /* Add margin to the top for spacing below the title */
+}
+
+.header-scrolled .search-section {
+    margin-top: 0; /* Remove margin on scroll */
+    align-items: center; /* Center align items vertically */
+}
+
+.search-bar {
+    padding: 10px; /* Add padding inside the search bar */
+    width: 60vw; /* Set a fixed width for the search bar */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Add rounded corners */
+    transition: all 0.3s ease; /* Smooth transition for size changes */
+
+}
+
+.search-btn {
+    padding: 10px 15px; /* Add padding for search button */
+    background-color: #D78A67; /* Set background color to Soft Pink */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Add rounded corners */
+    margin-left: 5px; /* Add space to the left of the button */
+    color: white; /* Set button text color to white */
+    cursor: pointer; /* Change cursor to pointer on hover */
+    font-family: 'Cinzel', serif; /* Set font for button text */
+}
+
+.search-btn:hover {
+    background-color: #D78A67; /* Set the hover color */
+}
+
+/*User section*/
+.user-info {
+    position: absolute; /* Position user info absolutely within the header */
+    top: 20px; /* Align user info to the top */
+    right: 80px; /* Align user info to the right */
+    text-align: center; /* Center align text in user info */
+    transition: all 0.3s ease; /* Smooth transition for size changes */
+}
+
+.header-scrolled .user-info {
+    top: 10px; /* Move user info up slightly on scroll */
+}
+
+.user-photo-container {
+    width: 100px; /* Desired width */
+    height: 100px; /* Desired height */
+    border-radius: 50%; /* Circular container */
+    overflow: hidden; /* Crop excess parts of the image */
+    display: flex; /* Flexbox for centering */
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+}
+
+.user-photo-container img {
+    width: 100%; /* Make the image fill the container */
+    height: auto; /* Maintain aspect ratio */
+    object-fit: cover; /* Crop the image to cover the container */
+}
+
+.header-scrolled .user-photo-container {
+    width: 50px; /* Shrink photo size on scroll */
+    height: 50px;
+}
+
+.user-name {
+    font-size: 15px; /* Set font size for user name */
+    color: white; /* Set user name color to white */
+    margin-top: 5px; /* Add space above user name */
+}
+
+.header-scrolled .user-name {
+    font-size: 10px; /* Shrink user name on scroll */
+}
+
+/* Navigation Tabs (Text Links) */
+nav {
+    background-color: #d6a191; /* Soft Pink */
+    padding: 10px;
+    text-align: center;
+    margin-top: 0px;
+    border-radius: 0px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Floating effect for the nav */
+}
+
+/* Add this to change the height of the nav when scrolled */
+.tabs-scrolled {
+    height: 10px; /* Set a smaller height for the nav when scrolled */
+}
+
+.tabs {
+    display: flex;
+    justify-content: center; /* Center text tabs */
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Text-based tab links */
+.tabs a {
+    flex: 1;
+    margin: 0 15px; /* Space between tabs */
+    padding: 10px;
+    color: white; /* Text color */
+    text-decoration: none; /* Remove underline */
+    font-size: 20px; /* Font size for tabs */
+    font-family: 'Cinzel', serif; /* Font family */
+    position: relative; /* For positioning the active tab underline */
+    transition: all 0.3s ease; /* Smooth transition for tab size and color */
+    white-space: nowrap; /* Prevent text wrapping */
+    transition: all 0.3s ease; /* Smooth transition for tab size and color */
+    font-weight: bold;
+}
+
+/* Adjust font size for tabs when nav is scrolled */
+nav.tabs-scrolled .tabs a {
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Center items vertically */
+    justify-content: center; /* Center items horizontally */
+    font-size: 15px; /* Smaller font size for tabs when scrolled */
+    padding: 5px; /* Adjust padding for tabs when scrolled */
+    
+}
+
+/* Hover state */
+.tabs a:hover {
+    color: #FFDE00; /* lighter Gold color on hover */
+}
+
+/* Active Tab Style */
+.tabs a.active {
+    color: #FFDE00; /* Active tab color (light gold) */
+    font-weight: bold; /* Bold text for active tab */
+}
+
+/* Optional: Active tab underline */
+.tabs a.active::after {
+    content: ""; /* Creates a pseudo-element */
+    position: absolute; /* Position relative to the link */
+    left: 0; /* Align to the left */
+    right: 0; /* Align to the right */
+    bottom: -5px; /* Position slightly below text */
+    height: 3px; /* Height of the underline */
+    background-color: #FFDE00; /* Underline color */
+}
+
+/* Popped out/floating effect for sections */
+main section {
+    background-color: #FFF3E6; /* light background for main sections */
+    color: #2e2d2c; /* Dark text color for readability */    
+    margin-top: 240px;
+    width: 80vw;
+    padding: 20px; /* Add padding inside sections */
+    border-radius: 10px; /* Round corners of sections */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Strong shadow for floating effect */
+    border: 3px solid #C6A03A; /* Golden border around sections */
+}
+.centered-section {
+    margin: 0 auto;     /* Center the section horizontally */
+    margin-top: 10px;
+    background-color: #FFF3E6; /* light background for main sections */
+    color: #2e2d2c; /* Dark text color for readability */    
+    text-align: center;  /* Center text inside the section */
+}
+.recipe-cards {
+    display: flex; /* Use flexbox for layout of recipe cards */
+    justify-content: space-around; /* Space out recipe cards evenly */
+}
+
+.recipe-card {
+    background-color: #f2ddbb; /* Use Soft Orange for recipe card background */
+    width: 150px; /* Set a fixed width for recipe cards */
+    height: 200px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s;
+    box-sizing: border-box;
+}
+.recipe-banner{
+    width: 100%;
+    height: 50%;
+    object-fit: cover;
+}
+.recipe-card:hover {
+    transform: scale(1.02);
+}
+.recipe-body{
+    color: black;
+    text-align: center;
+}
+.column {
+    float: left;
+    width: 25vw;
+    padding: 20px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-around;
+}
+  
+  /* Clear floats after the columns */
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+    box-sizing: border-box;
+    align-items: center;
+}
+input[type="checkbox"] {
+    zoom: 1.5; /* Increase the size */
+    margin-right: 10px; /* Space between checkbox and label */
+}
+.filters{
+    font-size: 30;
+}

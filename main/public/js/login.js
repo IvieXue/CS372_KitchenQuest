@@ -1,11 +1,9 @@
-function redirect(){
-    window.location.href="../signUp/signUp.html";
+function redirect() {
+    window.location.href = "/signUp"; // Redirects to the route handled by Express
 }
 
+//might remove this since we have the required fields set on the ejs file
 function validate(event) {
-    // Prevent form submission
-    event.preventDefault();
-
     // Get the form input values
     const username = document.getElementById('logInUsername').value;
     const password = document.getElementById('loginPassword').value;
@@ -13,15 +11,16 @@ function validate(event) {
     // Validate the input fields
     if (username === "") {
         alert("Username must not be empty");
+        event.preventDefault();
         return false;
     }
     if (password === "") {
         alert("Password must not be empty");
+        event.preventDefault();
         return false;
     }
 
-    // Redirect to the homepage if validation is successful
-    window.location.href = "../homepage/homepage.html";
-
-    return false;
+    // Allow form submission to proceed
+    return true;
 }
+
