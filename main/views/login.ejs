@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/loginStyles.css">
+    <link rel="stylesheet" href="/css/loginStyles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap" rel="stylesheet">
     <title>Kitchen Quest Login</title>
 </head>
 
-<script type="text/javascript" src="login.js"></script>
-
 <body>
-    <form action="" method="POST" onsubmit="return vaildate(this);">
+    <script type="text/javascript" src="/js/login.js"></script>
+
+    <form action="/login" method="POST" onsubmit="return validate(event);">
         <div class="container">
             <div class="mystical-border">
                 <div class="header">
@@ -23,11 +21,8 @@
                 </div>
                 <div class="login-form">
                     <input type="text" placeholder="Username" class="input-field" name="username" id="logInUsername" required>
-                    
                     <input type="password" placeholder="Password" class="input-field" name="password" id="loginPassword" required>  
-                    
                     <input type="submit" class="login-button" value="Log In">
-                    
                     <button type="button" class="login-button" name="signUpBtn" id="logInSignUpBtn" onclick="redirect()">Sign Up</button>
                 </div>
             </div>
@@ -40,5 +35,5 @@
         </div>
     </form>
 </body>
-
 </html>
+
