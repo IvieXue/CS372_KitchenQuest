@@ -1,0 +1,37 @@
+<head>
+    <script src="/js/edit-profile.js" defer></script>
+</head>
+
+<section class="edit-profile">
+    <h2>Edit Profile</h2>
+    <form action="user_profile" method="get" class="profile-form">
+        <!-- Profile Picture -->
+        <div class="form-group">
+            <label for="profile-photo">Profile Photo</label>
+            <input type="file" id="profile-photo" name="profile-photo">
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="User Name">
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="user@example.com">
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password">
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-group">
+            <button type="submit" class="save-btn">Save Changes</button>
+        </div>
+    </form>
+</section>

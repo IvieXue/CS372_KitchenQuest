@@ -1,46 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KitchenQuest Calendar</title>
     <link rel="stylesheet" href="/css/calendarStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
         rel="stylesheet">
     <script src="/js/calendar.js" defer></script>
 </head>
 <body>
-    <!-- Header Section -->
-    <div class="topBar">
-        <header>
-            <div class="title-section">
-                <h1><a href="/homepage">KitchenQuest</a></h1>
-            </div>
-            <div class="search-section">
-                <input type="text" placeholder="Search for recipes..." class="search-bar">
-                <button class="search-btn">Search</button>
-            </div>
-            <a href="/user_profile" class="user-info-link">
-                <div class="user-info">
-                    <div class="user-photo-container">
-                        <img src="/images/place_holder_Image.png" alt="User Photo" class="user-photo">
-                    </div>
-                    <span class="user-name"><%= name %></span> <!-- Dynamic user name -->
-                </div>
-            </a>
-        </header>
-        <!-- Navigation Tabs -->
-        <nav>
-            <div class="tabs">
-                <a href="/finder">Finder</a>
-                <a href="/calendar" class="active">Calendar</a>
-                <a href="/favorites">Favorites</a>
-                <a href="/add-recipes">Add Recipes</a>
-                <a href="/cooking101">Cooking 101</a>
-            </div>
-        </nav>
-    </div>
 
     <!-- Content -->
     <div class="container">
@@ -89,5 +53,3 @@
         </div>
     </div>
 </body>
-
-</html>
