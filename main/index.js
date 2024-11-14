@@ -1,23 +1,67 @@
-const express = require('express');
-const app = express();
-const path = require('path');
-const session = require('express-session');
-const passport = require('passport');
-const LocalStrategy = require('passport-local').Strategy;
+const express = require('express'),
+    app = express(),
+    path = require('path'),
+    session = require('express-session'),
+    passport = require('passport'),
+    LocalStrategy = require('passport-local').Strategy,
+    expressLayouts = require('express-ejs-layouts'),
+    mongoose = require('mongoose'),
+    flash = require('connect-flash'),
+    cookieParser = require('cookie-parser'),
+    bodyParser = require('body-parser');
 
-app.set('views', path.join(__dirname, 'views'));  // Set the views folder for EJS
+// configure application
+require('dotenv').config();
+
+const port = process.env.PORT || 8080;
+
+app.use(cookieParser());
+app.use(session({
+    secret: process.env.SECRET,
+    cookie: { maxAge: 60000 },
+    resave: false,
+    saveUninitialized: false,
+}));
+app.use(flash())
+
+/*
+    connect to mongoose db
+
+    mongoose.connect(process.env.DB_URI)
+    .then(() => console.log('DB connected!'))
+    .catch(() => {
+        console.log('Cannot connect to MongoDB!')
+        process.exit(1)
+    })
+*/
+
+// use body parser to grab info from a form
+app.use(bodyParser.urlencoded({ extended: true }))
+
+app.use(express.static(__dirname + '/public'))
+
+app.set('views', 'views')
 app.set('view engine', 'ejs');  // Use EJS for templating
+app.use(expressLayouts);
 
-app.use(express.urlencoded({ extended: false }));
+app.use(require('./app/routes.js'));
+
+app.listen(port, () => {
+    console.log(`App listening on http://localhost: ${port}`);
+})
+
+/*
+
+OLD CODE
+
+//app.set('views', path.join(__dirname, 'views'));  // Set the views folder for EJS
+
+
+//app.use(express.urlencoded({ extended: false }));
 
 // Serve static files from the public directory
-app.use(express.static(path.join(__dirname, 'public')));
+//app.use(express.static(path.join(__dirname, 'public')));
 
-app.use(session({
-    secret: "secret",
-    resave: false,
-    saveUninitialized: true,
-}));
 
 app.use(passport.initialize());
 app.use(passport.session());
@@ -63,3 +107,5 @@ app.get("/logout", (req, res) => {
 
 // Start the server
 app.listen(3001, () => console.log('Server started on http://localhost:3001'));
+
+*/

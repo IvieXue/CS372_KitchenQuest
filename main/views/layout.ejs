@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kitchen Quest</title>
-    <link rel="stylesheet" href="/css/homePageStyle.css">
+    <link rel="stylesheet" href="/css/layoutStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
         rel="stylesheet">
-    <script src="/js/homepage.js" defer></script>
 </head>
 <body>
     <div class="topBar">
@@ -24,7 +23,7 @@
                     <div class="user-photo-container">
                         <img src="/images/place_holder_Image.png" alt="User Photo" class="user-photo">
                     </div>
-                    <span class="user-name"><%= name %></span> <!-- Dynamic user name -->
+                    <span class="user-name">User Name</span> <!-- Dynamic user name -->
                 </div>
             </a>
         </header>
@@ -41,20 +40,7 @@
     </div>
 
     <main>
-        <section class="weekly-calendar">
-            <h2>Weekly Calendar</h2>
-            <div class="calendar-snippet">
-                <p>Snippet of recipes for each day of the week</p>
-            </div>
-        </section>
-        <section class="saved-recipes">
-            <h2>Saved Recipes</h2>
-            <div class="recipe-cards">
-                <div class="recipe-card">Recipe 1</div>
-                <div class="recipe-card">Recipe 2</div>
-                <div class="recipe-card">Recipe 3</div>
-            </div>
-        </section>
+        <%- body %>
     </main>
 </body>
 </html>
