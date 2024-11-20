@@ -125,10 +125,56 @@ header {
     font-size: 15px; /* Set font size for user name */
     color: white; /* Set user name color to white */
     margin-top: 5px; /* Add space above user name */
+    text-decoration: none;
 }
 
 .header-scrolled .user-name {
     font-size: 10px; /* Shrink user name on scroll */
+}
+/* Remove underline from the user-info-link */
+.user-info-link {
+    text-decoration: none;
+    color: inherit; /* Inherit color from parent styles */
+}
+
+/* Ensure the user name text has no underline */
+.user-info-link .user-name {
+    text-decoration: none;
+    color: white; /* Default color for the user name */
+}
+
+/* Hover effect: change text color and optionally add underline */
+.user-info-link:hover .user-name {
+    color: #FFDE00; /* Change color to golden yellow */
+    text-decoration: underline; /* Add underline on hover if desired */
+}
+
+.dropdown-menu {
+    display: none; /* Hide the dropdown by default */
+    position: absolute; /* Position it below the user info */
+    top: 110%; /* Adjust the position below the user photo */
+    right: 0; /* Align to the right side */
+    background-color: #333; /* Dark background for the dropdown */
+    border-radius: 5px; /* Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
+    z-index: 1000; /* Make sure it appears above other content */
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-family: 'Cinzel', serif;
+}
+
+.dropdown-menu a:hover {
+    background-color: #555; /* Highlight when hovering over links */
+}
+
+.dropdown-menu.show {
+    display: block; /* Show the dropdown when the 'show' class is added */
 }
 
 /* Navigation Tabs (Text Links) */

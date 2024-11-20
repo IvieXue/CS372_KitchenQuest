@@ -2,7 +2,8 @@ module.exports = {
 
     // show the home page
     showHome: (req, res) => {
-        res.render('pages/homepage')
+        console.log("User is logged in:", req.user); // Check if the user object is available
+        res.render('pages/homepage', { name: req.user.name, userProfileImage: req.user.userProfileImage });
     },
 
     showLogIn:(req,res) =>{
@@ -10,23 +11,19 @@ module.exports = {
     },
 
     showRecipes:(req,res) =>{
-        res.render('pages/add-recipes')
+        res.render('pages/add-recipes', { name: req.user.name, userProfileImage: req.user.userProfileImage });
     },
 
     showCalendar:(req,res) =>{
-        res.render('pages/calendar')
-    },
-
-    showEditProfile:(req,res) =>{
-        res.render('pages/editProfile')
+        res.render('pages/calendar', { name: req.user.name, userProfileImage: req.user.userProfileImage });
     },
 
     showFavorites:(req,res) =>{
-        res.render('pages/favorites')
+        res.render('pages/favorites', { name: req.user.name, userProfileImage: req.user.userProfileImage });
     },
 
     showFinder:(req,res) =>{
-        res.render('pages/finder')
+        res.render('pages/finder', { name: req.user.name, userProfileImage: req.user.userProfileImage });
     },
 
     showSignUp:(req,res) =>{
@@ -34,7 +31,11 @@ module.exports = {
     },
 
     showUserProfile:(req, res)=>{
-        res.render('pages/user_profile')
-    }
-    
+        console.log('User Profile route hit!');
+        res.render('pages/user_profile', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+    },
+
+    showEditProfile:(req,res) =>{
+        res.render('pages/editProfile', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+    }  
 }
