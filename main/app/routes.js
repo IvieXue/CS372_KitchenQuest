@@ -1,37 +1,50 @@
-// create a new express routes
-const express = require('express'),
-    router = express.Router(),
-    mainController = require('./controllers/main.controller');
+const express = require('express');
+const router = express.Router();
+const mainController = require('./controllers/main.controller');
+const userController = require('./controllers/user.controller'); // Import user controller
 
-// export reroutes
+// Middleware to check if the user is authenticated
+function checkAuthenticated(req, res, next) {
+    console.log("Authenticated?", req.isAuthenticated());
+    if (req.isAuthenticated()) {
+        console.log("User is authenticated, proceeding...");
+        return next();
+    }
+    console.log("User not authenticated, redirecting to login...");
+    res.redirect('/login');
+}
+// Sign-Up Routes
+router.get('/signup', mainController.showSignUp); // Show signup page
+router.post('/signup', userController.handleSignUp); // Handle signup logic
+
+// Login Routes
+router.get(['/login', '/'], mainController.showLogIn); // Show login page
+router.post('/login', userController.handleLogin); // Handle login logic
+
+// Add the logout route
+router.get('/logout', userController.handleLogout);
+
+// Define Routes with Authentication Check
+// Home page (requires authentication)
+router.get('/homepage', checkAuthenticated, mainController.showHome);
+
+// Calendar (requires authentication)
+router.get('/calendar', checkAuthenticated, mainController.showCalendar); // Requires user to be logged in
+
+// Favorites (requires authentication)
+router.get('/favorites', checkAuthenticated, mainController.showFavorites); // Requires user to be logged in
+
+// Finder page (requires authentication)
+router.get('/finder', checkAuthenticated, mainController.showFinder); // Requires user to be logged in
+
+// Add Recipes page (requires authentication)
+router.get('/add-recipes', checkAuthenticated, mainController.showRecipes); // Requires user to be logged in
+
+// User Profile page (requires authentication)
+router.get('/user_profile', checkAuthenticated, mainController.showUserProfile); // Requires user to be logged in
+
+// Edit Profile (requires authentication)
+router.get('/editProfile', checkAuthenticated, mainController.showEditProfile); // Requires user to be logged in
+
+
 module.exports = router;
-
-// define routes
-
-// login routes
-router.get(['/', '/login'], mainController.showLogIn);
-
-// homepage routes
-router.get('/homepage', mainController.showHome);
-
-// calendar routes
-router.get('/calendar', mainController.showCalendar);
-
-// edit profile routes
-router.get('/editProfile', mainController.showEditProfile);
-
-// favorite routes
-router.get('/favorites', mainController.showFavorites);
-
-// finder routes
-router.get('/finder', mainController.showFinder);
-
-// add recipes routes
-router.get('/add-recipes', mainController.showRecipes);
-
-// sign up routes
-router.get('/signUp', mainController.showSignUp);
-
-//user profile routes
-router.get('/user_profile', mainController.showUserProfile);
-

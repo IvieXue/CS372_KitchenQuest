@@ -5,11 +5,11 @@ function redirect() {
 //might remove this since we have the required fields set on the ejs file
 function validate(event) {
     // Get the form input values
-    const username = document.getElementById('logInUsername').value;
+    const email = document.getElementById('logInEmail').value;
     const password = document.getElementById('loginPassword').value;
 
     // Validate the input fields
-    if (username === "") {
+    if (email === "") {
         alert("Username must not be empty");
         event.preventDefault();
         return false;

@@ -1,5 +1,5 @@
 function vaildate(input){
-    if(input.signUpUsername.value === ""){
+    if(input.signUpName.value === ""){
         alert("Username must not be empty");
         return false;
     }
@@ -13,3 +13,10 @@ function vaildate(input){
     }
     return true;
 }
+
+setTimeout(() => {
+    const flashMessages = document.querySelectorAll('.flash-message');
+    flashMessages.forEach(message => {
+        message.style.display = 'none';
+    });
+}, 5000); // Adjust time as needed (5000ms = 5 seconds)

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/layoutStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
         rel="stylesheet">
+    <script src="/js/layout.js" defer></script> <!-- Updated to include the layout.js -->
 </head>
 <body>
     <div class="topBar">
@@ -18,12 +19,17 @@
                 <input type="text" placeholder="Search for recipes..." class="search-bar">
                 <button class="search-btn">Search</button>
             </div>
-            <a href="/user_profile" class="user-info-link">
+            <a href="" class="user-info-link">
                 <div class="user-info">
                     <div class="user-photo-container">
-                        <img src="/images/place_holder_Image.png" alt="User Photo" class="user-photo">
+                        <img src="<%= userProfileImage %>" alt="User Photo" class="user-photo">
                     </div>
-                    <span class="user-name">User Name</span> <!-- Dynamic user name -->
+                    <span class="user-name"><%= name %></span> <!-- Dynamic user name -->
+                    <div class="dropdown-menu">
+                        <a href="/user_profile">Profile</a>
+                        <a href="/editProfile">Edit Profile</a>
+                        <a href="/logout" onclick="return confirmLogout()">Logout</a>
+                    </div>
                 </div>
             </a>
         </header>
