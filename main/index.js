@@ -12,7 +12,7 @@ const express = require('express'),
 require('dotenv').config();
 
 // Import the database connection and Passport configuration
-const { connectToDatabase } = require(path.resolve(__dirname, 'app/models/database'));
+const { connectToDatabase } = require(path.resolve(__dirname, 'app/models/Database'));
 require('./app/models/PassportConfig');
 
 // Set the port
