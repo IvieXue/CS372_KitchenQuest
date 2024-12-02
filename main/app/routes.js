@@ -46,5 +46,6 @@ router.get('/user_profile', checkAuthenticated, mainController.showUserProfile);
 // Edit Profile (requires authentication)
 router.get('/editProfile', checkAuthenticated, mainController.showEditProfile); // Requires user to be logged in
 
+router.get('/cooking101', checkAuthenticated, mainController.showCooking101);
 
 module.exports = router;

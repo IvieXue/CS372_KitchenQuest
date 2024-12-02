@@ -1,5 +1,6 @@
 <head>
     <link rel="stylesheet" href="/css/finderStyle.css">
+    <script src="/js/finder.js" defer></script>
 </head>
 
 <section>
@@ -10,9 +11,13 @@
         </div>
 
         <div style="text-align: center">
-            <input type="text" placeholder="Search for recipes..." class="search-bar">
+            <input type="text" 
+                class="finder-search-bar" 
+                placeholder="Search for recipes..." 
+                value="<%= typeof search !== 'undefined' ? search : '' %>">
             <button class="search-btn">Search</button>
         </div>
+        
         <div style="display: flex; justify-content: space-around;">
             <div class="column">
                 <h2>Meals</h2>

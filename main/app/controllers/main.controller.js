@@ -3,7 +3,7 @@ module.exports = {
     // show the home page
     showHome: (req, res) => {
         console.log("User is logged in:", req.user); // Check if the user object is available
-        res.render('pages/homepage', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+        res.render('pages/homepage', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     },
 
     showLogIn:(req,res) =>{
@@ -11,21 +11,22 @@ module.exports = {
     },
 
     showRecipes:(req,res) =>{
-        res.render('pages/add-recipes', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+        res.render('pages/add-recipes', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     },
 
     showCalendar:(req,res) =>{
-        res.render('pages/calendar', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+        res.render('pages/calendar', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     },
 
     showFavorites:(req,res) =>{
-        res.render('pages/favorites', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+        res.render('pages/favorites', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     },
 
     showFinder:(req,res) =>{
-        res.render('pages/finder', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+        const searchQuery = req.query.search || ''; // Extract search query or use empty string
+        res.render('pages/finder', { search: searchQuery, name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     },
-
+   
     showSignUp:(req,res) =>{
         res.render('pages/signUp', {layout: false})
     },
@@ -37,5 +38,9 @@ module.exports = {
 
     showEditProfile:(req,res) =>{
         res.render('pages/editProfile', { name: req.user.name, userProfileImage: req.user.userProfileImage });
+    },
+
+    showCooking101:(req,res) =>{
+        res.render('pages/cooking101', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     }  
 }

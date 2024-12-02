@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/layoutStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Shadows+Into+Light&display=swap"
         rel="stylesheet">
-    <script src="/js/layout.js" defer></script> <!-- Updated to include the layout.js -->
+    <script src="/js/layout.js" defer></script>
 </head>
 <body>
     <div class="topBar">
@@ -16,8 +16,14 @@
                 <h1><a href="/homepage">KitchenQuest</a></h1>
             </div>
             <div class="search-section">
-                <input type="text" placeholder="Search for recipes..." class="search-bar">
-                <button class="search-btn">Search</button>
+                <form action="/finder" method="GET">
+                    <input type="text" 
+                           name="search" 
+                           placeholder="Search for recipes..." 
+                           class="search-bar" 
+                           value="<%= typeof search !== 'undefined' ? search : '' %>">
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
             </div>
             <a href="" class="user-info-link">
                 <div class="user-info">
@@ -36,11 +42,11 @@
         <!-- Navigation Tabs -->
         <nav>
             <div class="tabs">
-                <a href="/finder">Finder</a>
-                <a href="/calendar">Calendar</a>
-                <a href="/favorites">Favorites</a>
-                <a href="/add-recipes">Add Recipes</a>
-                <a href="/cooking101">Cooking 101</a>
+                <a href="/finder" class="<%= (currentPath === '/finder') ? 'active' : '' %>">Finder</a>
+                <a href="/calendar" class="<%= (currentPath === '/calendar') ? 'active' : '' %>">Calendar</a>
+                <a href="/favorites" class="<%= (currentPath === '/favorites') ? 'active' : '' %>">Favorites</a>
+                <a href="/add-recipes" class="<%= (currentPath === '/add-recipes') ? 'active' : '' %>">Add Recipes</a>
+                <a href="/cooking101" class="<%= (currentPath === '/cooking101') ? 'active' : '' %>">Cooking 101</a>
             </div>
         </nav>
     </div>
