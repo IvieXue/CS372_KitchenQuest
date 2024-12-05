@@ -7,20 +7,33 @@ function validate(event) {
     // Get the form input values
     const email = document.getElementById('logInEmail').value;
     const password = document.getElementById('loginPassword').value;
+    let isValid = true;
 
     // Validate the input fields
     if (email === "") {
         alert("Username must not be empty");
         event.preventDefault();
-        return false;
+        isValid = false;
     }
     if (password === "") {
         alert("Password must not be empty");
         event.preventDefault();
-        return false;
+        isValid = false;
     }
 
-    // Allow form submission to proceed
-    return true;
+    // If form is invalid, prevent form submission
+    if (!isValid) {
+        event.preventDefault();  // Prevent form submission
+    }
+
+    return isValid;  // Return whether the form is valid
 }
+
+// Attach to the form submission
+const loginForm = document.querySelector('form');
+loginForm.addEventListener('submit', function(event) {
+    if (!validate(event)) {
+        event.preventDefault();  // Prevent form submission if validation fails
+    }
+});
 
