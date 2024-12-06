@@ -1,133 +1,87 @@
 <head>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+
     <link rel="stylesheet" href="/css/finderStyle.css">
     <script src="/js/finder.js" defer></script>
+
+
 </head>
 
-<section>
-    <form>
-        <div style="text-align: center;">
-            <h1>Recipe Finder</h1>
-            <p>Use filters to find meals that fit your preferenes.</p>
-        </div>
+<body>
 
-        <div style="text-align: center">
-            <input type="text" 
-                class="finder-search-bar" 
-                placeholder="Search for recipes..." 
-                value="<%= typeof search !== 'undefined' ? search : '' %>">
-            <button class="search-btn">Search</button>
+    <section>
+        <form>
+            <div style="text-align: center;">
+                <h1>Recipe Finder</h1>
+                <p>Use filters to find meals that fit your preferenes.</p>
+            </div>
+
+            <div style="text-align: center">
+                <input type="search" name="searchTerm" class="finder-search-bar" placeholder="Search for recipes..."
+                    value="<%= typeof search !== 'undefined' ? search : '' %>">
+                <button class="search-btn">Search</button>
+            </div>
+
+            <div style="display: flex; justify-content: space-around;">
+                <div class="column">
+                    <h2>Meals</h2>
+                    <div style="font-size: 30;">
+                        <input type="checkbox" name="meals" value="breakfast">breakfast<br>
+                        <input type="checkbox" name="meals" value="lunch">lunch<br>
+                        <input type="checkbox" name="meals" value="dinner">dinner<br>
+                        <input type="checkbox" name="meals" value="desert">desert<br>
+                    </div>
+
+                </div>
+                <div class="column">
+                    <h2>Special Diet</h2>
+                    <div style="font-size: 30;">
+                        <input type="checkbox" name="allergies" value="Vegetarian">Vegetarian<br>
+                        <input type="checkbox" name="allergies" value="EggFree">Egg-free<br>
+                        <input type="checkbox" name="allergies" value="SoyFree">Soy-free<br>
+                        <input type="checkbox" name="allergies" value="NutFree">Nut-free<br>
+                        <input type="checkbox" name="allergies" value="GlutenFree">Gluten-free<br>
+                        <input type="checkbox" name="allergies" value="DairyFree">Dairy-free<br>
+                        <input type="checkbox" name="allergies" value="DiabetesFriendly">Diabetes-friendly<br>
+                        <input type="checkbox" name="allergies" value="SeafoodFree">Seafood-free<br>
+                    </div>
+
+                </div>
+                <div class="column">
+                    <h2>Cook Time</h2>
+                    <div style="font-size: 30;">
+                        <input type="checkbox" name="cooktime" value="15">15 Minutes<br>
+                        <input type="checkbox" name="cooktime" value="30">30 Minutes<br>
+                        <input type="checkbox" name="cooktime" value="45">45 Minutes<br>
+                        <input type="checkbox" name="cooktime" value="1hr">1 Hour<br>
+                        <input type="checkbox" name="cooktime" value="1hr+">1 Hour+<br>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </section>
+    <section class="centered-section">
+        <h2>Recipes</h2>
+        
+        <div class="recipe-cards">
+            <% if (recipes && recipes.length > 0) { %>
+                <% recipes.forEach(function(recipe) { %>
+                    <div class="recipe-card">
+                        <img src="<%= recipe.image || '../images/default.jpg' %>" alt="Recipe Image" class="recipe-banner">
+                        <div class="recipe-body">
+                            <h4 class="recipe-name"><%= recipe.name %></h4>
+                            <p class="recipe-description"><%= recipe.cookTime %> | <%= recipe.tags.join(', ') %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>No recipes found. Try searching for something else!</p>
+            <% } %>
         </div>
         
-        <div style="display: flex; justify-content: space-around;">
-            <div class="column">
-                <h2>Meals</h2>
-                <div style="font-size: 30;">
-                    <input type="checkbox" name="meals" value="breakfast">breakfast<br>
-                    <input type="checkbox" name="meals" value="lunch">lunch<br>
-                    <input type="checkbox" name="meals" value="dinner">dinner<br>
-                    <input type="checkbox" name="meals" value="desert">desert<br>
-                </div>
-
-            </div>
-            <div class="column">
-                <h2>Special Diet</h2>
-                <div style="font-size: 30;">
-                    <input type="checkbox" name="allergies" value="Vegetarian">Vegetarian<br>
-                    <input type="checkbox" name="allergies" value="EggFree">Egg-free<br>
-                    <input type="checkbox" name="allergies" value="SoyFree">Soy-free<br>
-                    <input type="checkbox" name="allergies" value="NutFree">Nut-free<br>
-                    <input type="checkbox" name="allergies" value="GlutenFree">Gluten-free<br>
-                    <input type="checkbox" name="allergies" value="DairyFree">Dairy-free<br>
-                    <input type="checkbox" name="allergies" value="DiabetesFriendly">Diabetes-friendly<br>
-                </div>
-
-            </div>
-            <div class="column">
-                <h2>Cook Time</h2>
-                <div style="font-size: 30;">
-                    <input type="checkbox" name="cooktime" value="15">15 Minutes<br>
-                    <input type="checkbox" name="cooktime" value="30">30 Minutes<br>
-                    <input type="checkbox" name="cooktime" value="45">45 Minutes<br>
-                    <input type="checkbox" name="cooktime" value="1hr">1 Hour<br>
-                    <input type="checkbox" name="cooktime" value="1hr+">1 Hour+<br>
-                </div>
-            </div>
-        </div>
-    </form>
-</section>
-<section class="centered-section">
-    <h2>Recipes</h2>
-    <div class="recipe-cards">
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-<div class="row">
-    <div class="column">
-
-        <div class="recipe-card">
-            <img src="../images/test.jpg" alt="User Photo" class="recipe-banner">
-            <div class="recipe-body">
-                <h4>Recipe 1</h4>
-                <p>description</p>
-            </div>
-
-        </div>
-
-    </div>
-</div>
+    
+        <!-- Pagination Controls -->
+        <div class="pagination-container" style="text-align: center; margin-top: 20px;"></div>
+    </section>
+</body>

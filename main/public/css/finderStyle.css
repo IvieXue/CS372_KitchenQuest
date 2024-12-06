@@ -36,12 +36,12 @@ main section {
 .recipe-card {
     background-color: #f2ddbb; /* Use Soft Orange for recipe card background */
     width: 150px; /* Set a fixed width for recipe cards */
-    height: 200px;
+    height: auto;
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
     transition: transform 0.3s;
     box-sizing: border-box;
+    padding: 0px;
 }
 .recipe-banner{
     width: 100%;
@@ -54,7 +54,16 @@ main section {
 .recipe-body{
     color: black;
     text-align: center;
+    font-size:10px;
+    padding: 0px;
+    margin: 0px auto;
 }
+.recipe-name{
+    padding-top:-10px;
+    margin: 0;
+    font-size: 16px;
+}
+
 .column {
     float: left;
     width: 25vw;
@@ -78,4 +87,52 @@ input[type="checkbox"] {
 }
 .filters{
     font-size: 30;
+}
+.recipe-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.recipe-card {
+    width: calc(20% - 20px); /* 6 cards per row */
+    min-width: 100px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 0px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 100px;
+    
+    overflow:hidden;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pagination-btn {
+    padding: 5px 10px;
+    border: none;
+    background: #ddd;
+    cursor: pointer;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #000;
+}
+
+.pagination-btn.active {
+    background: #555;
+    color: white;
+}
+
+.pagination-btn:hover {
+    background: #777;
 }
