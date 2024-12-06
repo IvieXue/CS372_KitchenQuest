@@ -23,7 +23,7 @@
         </div>
     <% } %>
 
-    <form action="/signup" method="POST" onsubmit="return validate(this);">
+    <form action="/signup" method="POST" onsubmit="return validate(event);">
         <div class="signup-container">
             <div class="signup-box">
                 <div class="decorations">
@@ -34,9 +34,9 @@
                 <h1 class="logo">Kitchen Quest</h1>
                 <p class="subtitle">Recipe Finder</p>
 
-                <input type="text" class="input-field" name="name" id="signUpName" placeholder="Name" required>
-                <input type="email" class="input-field" name="email" id="signUpEmail" placeholder="Email" required>
-                <input type="password" class="input-field" name="password" id="signUpPassword" placeholder="Password" required>
+                <input type="text" class="input-field" name="name" id="signUpName" placeholder="Name">
+                <input type="email" class="input-field" name="email" id="signUpEmail" placeholder="Email">
+                <input type="password" class="input-field" name="password" id="signUpPassword" placeholder="Password">
                 <input type="submit" class="signup-btn" value="Sign Up">
                  <!-- Back to Login Button -->
                 <button type="button" class="back-to-login-btn" onclick="window.location.href='/login'"> Back to Login </button>
