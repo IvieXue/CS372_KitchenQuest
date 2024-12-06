@@ -1,6 +1,7 @@
 function vaildate(input){
     if(input.signUpName.value === ""){
         alert("Username must not be empty");
+        message("Username must not be empty");
         return false;
     }
     else if(input.signUpPassword.value === ""){

@@ -33,11 +33,18 @@ module.exports = {
 
     showUserProfile:(req, res)=>{
         console.log('User Profile route hit!');
-        res.render('pages/user_profile', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
+        res.render('pages/user_profile', { name: req.user.name, email:req.user.email, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     },
 
-    showEditProfile:(req,res) =>{
-        res.render('pages/editProfile', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
+    showEditProfile: (req, res) => {
+        console.log('Edit Profile route hit!');
+        res.render('pages/editProfile', {
+            name: req.user.name,
+            email: req.user.email,
+            userProfileImage: req.user.userProfileImage,
+            userId: req.user._id, // Pass the user ID to the template
+            currentPath: req.path
+        });
     },
 
     showCooking101:(req,res) =>{

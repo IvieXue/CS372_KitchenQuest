@@ -46,6 +46,13 @@ router.get('/user_profile', checkAuthenticated, mainController.showUserProfile);
 // Edit Profile (requires authentication)
 router.get('/editProfile', checkAuthenticated, mainController.showEditProfile); // Requires user to be logged in
 
+//Acutally Updates profile in db
+router.put('/edit-profile', (req, res) => {
+    console.log('PUT /edit-profile route is being hit');
+    userController.updateProfile(req, res);
+});
+
+
 router.get('/cooking101', checkAuthenticated, mainController.showCooking101);
 
 module.exports = router;
