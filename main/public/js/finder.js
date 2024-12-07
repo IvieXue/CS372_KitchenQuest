@@ -12,40 +12,108 @@ document.addEventListener('DOMContentLoaded', () => {
     // Log out the values to ensure the page and search are being correctly extracted
     console.log('Search Query:', searchQuery);
     console.log('Current Page:', currentPage);
-    
+
+    const form = document.querySelector('form');
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        console.log('Search Query:', searchQuery);
+        console.log('Current Page:', currentPage);
+        
+        const formData = new FormData(form);
+        const body = {};
+
+        formData.forEach((value, key) => {
+            if (!body[key]) {
+                body[key] = [];
+            }
+            body[key].push(value); // Collect multiple values (e.g., checkboxes)
+        });
+
+        // Collect selected tags (checkboxes and radio buttons)
+        const tags = [];
+        const checkboxes = document.querySelectorAll('input[name="allergies"]:checked');
+        checkboxes.forEach(checkbox => {
+            tags.push(checkbox.value);  // Push checked values to the tags array
+        });
+
+        const meals = document.querySelector('input[name="meals"]:checked');
+        if (meals) {
+            tags.push(meals.value); // Push selected meal type (radio button)
+        }
+
+        const cooktime = document.querySelector('input[name="cooktime"]:checked');
+        if (cooktime) {
+            tags.push(cooktime.value); // Cooktime filter (radio button)
+        }
+
+        // Include selected tags in the request body
+        body.tags = tags;
+
+        // Make a POST request to send the data to the server
+        const response = await fetch('/finder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        });
+
+        if (response.ok) {
+            const { recipes, totalPages, currentPage } = await response.json();
+            renderRecipes(recipes);
+            renderPagination(totalPages, currentPage);
+        } else {
+            console.error('Error:', await response.text());
+        }
+    });
+
+
 
     // Initial fetch of recipes when the page loads
     fetchRecipes(currentPage, searchQuery);  // This should trigger the function
 
     async function fetchRecipes(page = 1, search = '') {
         console.log('Fetching recipes...');  // Debugging line to see if the function is triggered
-    
-        const response = await fetch(`/finder?search=${encodeURIComponent(search)}&page=${page}`);
-        
+
+
+        const response = await fetch('/finder', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                search: search,
+                page: page
+            })
+        });
+
+        console.log('After Fetch');
         // Check if the response is OK (status code 200)
         if (!response.ok) {
             console.error('Error fetching recipes:', response.status, response.statusText);
             return;
         }
-    
+
         try {
-            const { recipes, totalPages } = await response.json();
-            if(!recipes){
+            console.log('Before await');
+            const { recipes, totalPages, currentPage } = await response.json();
+            console.log('After await');
+
+            if (!recipes) {
                 console.log("something broke");
             }
             console.log("this should work");
             console.log(recipes);
             console.log('Fetched Recipes:', recipes);  // Debugging line to check the data
             console.log('Total Pages:', totalPages);  // Debugging line to check totalPages
-    
+
             if (!recipes || recipes.length === 0) {
                 recipeContainer.innerHTML = '<p>No recipes found</p>';
                 return;
             }
-    
+
             // Clear previous recipes
             recipeContainer.innerHTML = '';
-    
+
             // Render each recipe as a card
             recipes.forEach(recipe => {
                 const recipeCard = document.createElement('div');
@@ -59,14 +127,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
                 recipeContainer.appendChild(recipeCard);
             });
-    
+
             // Call the renderPagination function
             renderPagination(totalPages, currentPage);
         } catch (error) {
             console.error('Error parsing JSON:', error);
         }
     }
-    
+
 
     // Function to render pagination controls
     function renderPagination(totalPages, currentPage) {

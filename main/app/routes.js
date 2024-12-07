@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const mainController = require('./controllers/main.controller');
 const userController = require('./controllers/user.controller'); // Import user controller
+const recipeController = require('./controllers/recipe.controller'); // Import user controller
+
 
 // Middleware to check if the user is authenticated
 function checkAuthenticated(req, res, next) {
@@ -36,6 +38,8 @@ router.get('/favorites', checkAuthenticated, mainController.showFavorites); // R
 
 // Finder page (requires authentication)
 router.get('/finder', checkAuthenticated, mainController.showFinder); // Requires user to be logged in
+router.post('/finder', checkAuthenticated, recipeController.searchFinder); // Requires user to be logged in
+
 
 // Add Recipes page (requires authentication)
 router.get('/add-recipes', checkAuthenticated, mainController.showRecipes); // Requires user to be logged in

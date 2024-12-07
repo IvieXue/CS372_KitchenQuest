@@ -40,7 +40,8 @@ module.exports = {
             if (searchQuery) {
                 query = { $text: { $search: searchQuery } };
             }
-    
+            
+            console.log(query);
             // Fetch recipes with pagination and search query if provided
             const recipes = await Recipe.find(query)  // Use query variable here
                 .skip(skip)
@@ -49,20 +50,31 @@ module.exports = {
             const totalRecipes = await Recipe.countDocuments(query);  // Count documents for pagination
             const totalPages = Math.ceil(totalRecipes / limit);
     
-            // console.log('Recipes being passed to the view:', recipes); // For debugging
+            console.log('Recipes being passed to the view:', recipes); // For debugging
     
+            
             // Pass the data to the view
-            res.render('pages/finder', {
-                search: searchQuery,  // Include the search term (empty on initial load)
-                name: req.user.name,
-                userProfileImage: req.user.userProfileImage,
-                currentPath: req.path,
-                recipes, // Pass all recipes (or filtered recipes if search term exists)
-                totalPages,
-                currentPage: page
-            });
+            if (req.xhr || req.headers.accept.includes('application/json')) {
+                // Respond with JSON if it's an AJAX request
+                return res.json({
+                    recipes,
+                    totalPages,
+                    currentPage: page,
+                });
+            } else {
+                // Render the EJS page if it's a regular page request
+                res.render('pages/finder', {
+                    search: searchQuery,  // Include the search term (empty on initial load)
+                    name: req.user.name,
+                    userProfileImage: req.user.userProfileImage,
+                    currentPath: req.path,
+                    recipes, // Pass all recipes (or filtered recipes if search term exists)
+                    totalPages,
+                    currentPage: page
+                });
+            }
             console.log("finished rendering");
-            console.log('Sending Response:', { recipes, totalPages });  // Debugging line
+            // console.log('Sending Response:', { recipes, totalPages });  // Debugging line
 
         } catch (error) {
             console.error('Error fetching recipes:', error);
