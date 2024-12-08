@@ -50,17 +50,20 @@ exports.handleLogout = (req, res) => {
 exports.updateProfile = async (req, res) => {
     try {
         console.log('Request Body:', req.body); // Log the request body for debugging
-        const { id, name } = req.body; // Destructure to get 'id' and 'name'
+        const { id, name, email} = req.body; // Destructure to get 'id' and 'name'
         if (!id) {
             return res.status(400).json({ message: 'User ID is required' });
         }
         if (!name) {
             return res.status(400).json({ message: 'Name is required' });
         }
+        if (!email) {
+            return res.status(400).json({ message: 'Email is required' });
+        }
         // Update the user's name in the database
         const updatedUser = await User.findByIdAndUpdate(
             id,
-            { name },
+            { name, email },
             { new: true, runValidators: true }
         );
         if (!updatedUser) {
