@@ -23,6 +23,7 @@ connectToDatabase()
     .then(() => {
         // Middleware setup
         app.use(cookieParser());
+        app.use(express.json());
         app.use(session({
             secret: process.env.SECRET,
             resave: false,
@@ -60,3 +61,4 @@ connectToDatabase()
         console.error("Database connection failed:", error);
         process.exit(1);
     });
+module.exports = app

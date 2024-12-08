@@ -42,9 +42,19 @@ userSchema.methods.verifyPassword = async function (password) {
 // Check if the model is already defined, to prevent overwriting
 const User = mongoose.models.User || mongoose.model('User', userSchema); // Check if the model is already defined
 
+
+// Define Calendar Schema
+const calendarSchema = new mongoose.Schema({
+    userId: { type: String, required: true },
+    date: { type: String, required: true },
+    recipe: { type: [String], required: true }
+}, { timestamps: true });
+
+const Calendar = mongoose.model('Calendar', calendarSchema);
+
 const recipeSchema = new mongoose.Schema({
     name: { type: String, required: true },
-    link: { type: String, required: true },
+    link: { type: String },
     description: { type: String, required: true },
     steps: { type: [String], required: true },
     ingredients: { type: [String], required: true },
@@ -82,6 +92,7 @@ const calendarSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 const Calendar = mongoose.model('Calendar', calendarSchema);
+
 
 module.exports = {
     connectToDatabase,

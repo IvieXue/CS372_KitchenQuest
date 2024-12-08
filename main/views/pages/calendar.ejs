@@ -1,7 +1,5 @@
 <head>
     <link rel="stylesheet" href="/css/calendarStyle.css">
-        rel="stylesheet">
-    <script src="/js/calendar.js" defer></script>
 </head>
 <body>
 
@@ -48,7 +46,9 @@
             <div class="meals">
                 <!--user's meals will be filled here-->
             </div>
-            <button class="button">Add Meals</button>
         </div>
     </div>
+    <!-- Add calendarData as a data attribute in a hidden div -->
+    <input type="hidden" id="calendar-data" value='<%- mealDates %>'>
+    <script src="/js/calendar.js" defer></script>
 </body>

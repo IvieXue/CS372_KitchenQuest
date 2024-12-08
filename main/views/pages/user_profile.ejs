@@ -8,19 +8,19 @@
 
     <!-- Profile Picture -->
     <div class="profile-picture">
-        <img src="../../public/images/place_holder_Image.png" alt="Profile Photo">
+        <img src="<%= userProfileImage %>" alt="Profile Photo">
     </div>
 
     <!-- Username -->
     <div class="profile-detail">
-        <label>Username:</label>
-        <span>User Name</span> <!-- Replace with dynamic username -->
+        <label>Name:</label>
+        <span><%= name %></span> <!-- Replace with dynamic username -->
     </div>
 
     <!-- Email -->
     <div class="profile-detail">
         <label>Email:</label>
-        <span>user@example.com</span> <!-- Replace with dynamic email -->
+        <span><%= email %></span> <!-- Replace with dynamic email -->
     </div>
 
     <!-- Edit Profile Button -->
