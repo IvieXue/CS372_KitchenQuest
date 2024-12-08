@@ -1,3 +1,14 @@
+/* Popped out/floating effect for sections */
+main section {
+    background-color: #FFF3E6; /* light background for main sections */
+    color: #2e2d2c; /* Dark text color for readability */
+    margin-top: 240px;
+    padding: 20px; /* Add padding inside sections */
+    border-radius: 10px; /* Round corners of sections */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Strong shadow for floating effect */
+    border: 3px solid #C6A03A; /* Golden border around sections */
+}
+
 /* Variables */
 :root {
     --tan: #9B6D4A;
@@ -9,34 +20,37 @@
     --pink: #d6a191;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 /*--Body's Main Containers Styling--*/
 /* Column Container */
 .container {
     display: flex;
     flex-wrap: wrap;
     box-sizing: border-box;
+    background-color: #FFF3E6; /* light background for main sections */
+    color: #2e2d2c; /* Dark text color for readability */
     margin-top: 240px;
+    padding: 20px; /* Add padding inside sections */
+    border-radius: 10px; /* Round corners of sections */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Strong shadow for floating effect */
+    border: 3px solid #C6A03A; /* Golden border around sections */
 }
 
 /* Create two unequal columns that sit next to each other. */
 /* Left Column */
 .main-box {
     flex: 2;
-    background-color: #2e2d2c;
     padding: 20px;
 }
 
 /* Right Column */
 .side-box {
+    display: flex;
+    flex-direction: column;
     flex: 1;
-    background-color: #2e2d2c;
+    background-color: #FFF3E6;
     padding: 20px;
+    width: 100%;
+    justify-content: space-between;
 }
 
 
@@ -49,7 +63,7 @@
 }
 
 .view-menu h1 {
-    color: var(--cream);
+    color: #2e2d2c;
 }
 
 /* Calendar Container */
@@ -57,7 +71,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    background-color: var(--cream);
+    background-color: var(--darkbrown);
     border-radius: 15px;
     padding: 1em;
     margin-top: 2em;
@@ -75,6 +89,7 @@
     padding: 10px;
     border-radius: 15px;
     background-color: var(--tan);
+    color: white;
 }
 
 /* container */
@@ -109,7 +124,7 @@ span:hover {
     justify-content: center;
     align-items: center;
     height: 2rem;
-    color: var(--darkgreen);
+    color: var(--tan);
     font-weight: bold;
     opacity: 0.8;
 }
@@ -123,7 +138,7 @@ span:hover {
     flex-grow: 1;
 }
 
-/* Day Boxes for Monthly View */
+/* Ensure that each day div has position: relative */
 .days div {
     display: flex;
     justify-content: center;
@@ -131,9 +146,25 @@ span:hover {
     height: 3rem;
     width: 100%;
     border-radius: 10px;
-    background-color: var(--cream);
-    color: var(--darkgreen);
+    background-color: var(--darkbrown);
+    color: white;
+    position: relative; /* Needed for the absolute positioning of .meal-dot */
 }
+
+/* Meal dot style */
+.meal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #26dbfb; /* Tomato color, can be customized */
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    z-index: 2; /* Ensure it appears above the day number */
+}
+
+
+
 
 .days div:hover {
     background: var(--tan);
@@ -158,25 +189,25 @@ span:hover {
 /*-- Side Panel Display Styling -- */
 /* Displays date/day selected */
 .display-selected {
-    background-color: var(--tan);
+    background-color: var(--darkgreen);
     padding: 10px;
     text-align: center;
     font-weight: bold;
     font-size: 1.25em;
     color: white;
     border-radius: 15px;
-    margin-bottom: 20px;
+    margin: 0px;
 }
 
 /* Meals container */
 .meals {
-    background: var(--cream);
+    background: var(--darkgreen);
     color: white;
     padding: 10px;
     text-align: center;
     border-radius: 10px;
-    min-height: 50vh;
-    margin-bottom: 20px;
+    min-height: 80%;
+    margin: 0px;
     /* Ensure some height for meals display */
 }
 
@@ -194,7 +225,7 @@ span:hover {
 }
 
 .button {
-    background-color: var(--darkgreen);
+    background-color: var(--pink);
     color: white;
     padding: 10px 20px;
     border: none;
@@ -204,8 +235,8 @@ span:hover {
 }
 
 .button:hover {
-    background-color: var(--accent);
-    color: var(--tan);
+    background-color: var(--tan);
+    color: white;
 }
 
 #reset-btn {
@@ -215,30 +246,21 @@ span:hover {
 .meal-card {
     display: flex;
     align-items: center;
-    /* Vertically align items to the center */
     padding: 10px;
-    margin: 15px 0;
+    margin-bottom: 10px;
     border-radius: 8px;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-    background-color: #f9f9f9;
     gap: 10px;
-    /* Space between the image and text */
     overflow: hidden;
-    /* Prevent overflow of the image or content */
 }
 
 
 .meal-card img {
     max-width: 100px;
-    /* Limit the width of the image */
     height: auto;
-    /* Maintain the aspect ratio */
     object-fit: cover;
-    /* Ensure the image fits within the container */
     margin: 5px;
-    /* Add some space between the image and the text */
     border-radius: 5px;
-    /* Optional: Add rounded corners */
 }
 
 .meal-card-content {
@@ -246,24 +268,12 @@ span:hover {
     flex-direction: column;
     width: 100%;
     padding: 0;
-    /* Remove extra padding */
     margin: 0;
-    /* Remove extra margin */
 }
 
 .meal-card mtitle {
     margin: 5px 0;
     font-weight: bold;
-    /* Make the title stand out */
-}
-
-.meal-card textarea {
-    width: 100%;
-    /* Take full width of the content area */
-    margin-bottom: 10px;
-    margin-right: 10px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
 }
 
 .meal-card button {
@@ -275,7 +285,6 @@ span:hover {
     border-radius: 4px;
     cursor: pointer;
     align-self: flex-start;
-    /* Align the button to the left */
 }
 
 .meal-card button:hover {
@@ -307,8 +316,7 @@ span:hover {
         height: 2rem;
     }
 
-    .week-view .days,
-    .daily-view .days {
+    .week-view .days {
         grid-template-columns: repeat(4, 1fr);
     }
 }
