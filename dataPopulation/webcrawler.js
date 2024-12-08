@@ -1,4 +1,4 @@
-const MONGODB_URI="mongodb+srv://alawizard01:Five3902@kitchenquestcluster.6qd9k.mongodb.net/kitchenQuest?retryWrites=true&w=majority&appName=kitchenQuestCluster";
+const MONGODB_URI="";
 const axios = require('axios');
 const cheerio = require('cheerio');
 const { MongoClient } = require('mongodb');
