@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
@@ -66,7 +67,23 @@ recipeSchema.index({
 
 const Recipe = mongoose.model('Recipe', recipeSchema);
 
+
+const favoritesSchema = new mongoose.Schema({
+    userId: { type: String, required: true },
+    recipeIds: { type: [String], required: true }
+}, { timestamps: true });
+
+const Favorite = mongoose.model('Favorite', favoritesSchema);
+
+const calendarSchema = new mongoose.Schema({
+    userId: { type: String, required: true },
+    date: { type: String, required: true },
+    recipe: { type: [String], required: true }
+}, { timestamps: true });
+
+const Calendar = mongoose.model('Calendar', calendarSchema);
+
 module.exports = {
     connectToDatabase,
-    User, Recipe  // Export the User model
+    User, Recipe, Favorite, Calendar // Export the User model
 };

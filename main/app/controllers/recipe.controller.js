@@ -8,58 +8,84 @@ module.exports = {
             userProfileImage: req.user.userProfileImage,
             currentPath: req.path,
             recipes,
+            userId: req.user._id,
             totalPages,
             currentPage: page
         });
     },
 
     searchFinder: async (req, res) => {
-        const { searchTerm, tags, page = 1 } = req.body;
-    
+        const { page = 1, searchTerm = '', tags = [] } = req.body; // Now using req.body, not req.query
+        console.log("req body: ", req.body);
+
         // Set up query object
         const query = {};
-    
+
         // Search by search term (optional)
         if (searchTerm) {
             query.$text = { $search: searchTerm };
         }
-    
+
         // Filter by tags (checkboxes and radio buttons)
         if (tags && tags.length > 0) {
-            query.tags = { $all: tags };  // Ensure all tags are matched
-            query.tags = query.tags || {};  // If not already present, initialize query.tags
-            query.tags.$in = query.tags.$in || [];  // Ensure $in is an array
-            query.tags.$in.push(tags);
+            query.tags = { $all: tags };  // Match any tags in the tags array
         }
-    
+
         try {
             // Paginate and fetch recipes
             const pageSize = 10;  // Define the number of recipes per page
             const skip = (page - 1) * pageSize;
-    
+
             const recipes = await Recipe.find(query)
                 .skip(skip)
                 .limit(pageSize);
-    
+
             // Get total count for pagination
             const totalRecipes = await Recipe.countDocuments(query);
             const totalPages = Math.ceil(totalRecipes / pageSize);
-    
-            // console.log('Sending Response:', { recipes, totalPages });
-            // Render the page with the search results
-            res.render('pages/finder', {
-                search: searchTerm,  // Include the search term (empty on initial load)
-                name: req.user.name,
-                userProfileImage: req.user.userProfileImage,
-                currentPath: req.path,
-                recipes, // Pass all recipes (or filtered recipes if search term exists)
+
+            // Send the response with the fetched recipes
+            res.json({
+                recipes,
                 totalPages,
-                currentPage: page
+                currentPage: page,
             });
         } catch (error) {
             console.error('Error fetching recipes:', error);
             res.status(500).send('Internal Server Error');
         }
+    },
+
+    // showRecipes: async (req, res) => {
+    //     try {
+    //         const recipeId = req.params.id; // Get recipe ID from URL
+    //         const recipe = await Recipe.findById(recipeId); // Find recipe by ID in database
+    //         if (!recipe) {
+    //             return res.status(404).json({ message: 'Recipe not found' });
+    //         }
+    //         res.json(recipe); // Return the recipe data as JSON
+    //     } catch (error) {
+    //         console.error(error);
+    //         res.status(500).json({ message: 'Error fetching recipe' });
+    //     }
+    // }
+
+    showRecipe: async (req, res) => {
+        try {
+            const recipeId = req.params.id;  // Get recipe ID from URL
+            const recipe = await Recipe.findById(recipeId); // Find recipe by ID in the database
+
+            if (!recipe) {
+                return res.status(404).json({ message: 'Recipe not found' });
+            }
+
+            // Render the recipe details page with the recipe data
+          //  res.render('recipe', { recipe });
+            res.render('pages/recipe', { name: req.user.name, userProfileImage: req.user.userProfileImage, userId: req.user._id, recipeId: recipe._id, currentPath: req.path, recipe });
+
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ message: 'Error fetching recipe' });
+        }
     }
-    
 }

@@ -33,53 +33,53 @@ module.exports = {
         
         console.log("showFinder is here");
 
-        try {
-            let query = {};
+      //  try {
+            let query = {$text: { $search: "Ham" }};
     
-            // If search query is not empty, apply the text search
-            if (searchQuery) {
-                query = { $text: { $search: searchQuery } };
-            }
+            // // If search query is not empty, apply the text search
+            // if (searchQuery) {
+            //     query = { $text: { $search: searchQuery } };
+            // }
             
-            console.log(query);
-            // Fetch recipes with pagination and search query if provided
+            // console.log(query);
+            // // Fetch recipes with pagination and search query if provided
             const recipes = await Recipe.find(query)  // Use query variable here
-                .skip(skip)
-                .limit(limit);
+                 .skip(skip)
+                 .limit(limit);
     
-            const totalRecipes = await Recipe.countDocuments(query);  // Count documents for pagination
-            const totalPages = Math.ceil(totalRecipes / limit);
+            // const totalRecipes = await Recipe.countDocuments(query);  // Count documents for pagination
+            // const totalPages = Math.ceil(totalRecipes / limit);
     
-            console.log('Recipes being passed to the view:', recipes); // For debugging
+            // console.log('Recipes being passed to the view:', recipes); // For debugging
     
             
             // Pass the data to the view
-            if (req.xhr || req.headers.accept.includes('application/json')) {
-                // Respond with JSON if it's an AJAX request
-                return res.json({
-                    recipes,
-                    totalPages,
-                    currentPage: page,
-                });
-            } else {
+            // if (req.xhr || req.headers.accept.includes('application/json')) {
+            //     // Respond with JSON if it's an AJAX request
+            //     return res.json({
+            //         recipes,
+            //         totalPages,
+            //         currentPage: page,
+            //     });
+            // } else {
                 // Render the EJS page if it's a regular page request
                 res.render('pages/finder', {
                     search: searchQuery,  // Include the search term (empty on initial load)
                     name: req.user.name,
                     userProfileImage: req.user.userProfileImage,
                     currentPath: req.path,
-                    recipes, // Pass all recipes (or filtered recipes if search term exists)
-                    totalPages,
-                    currentPage: page
+                    recipes // Pass all recipes (or filtered recipes if search term exists)
+                    //totalPages,
+                   // currentPage: page
                 });
-            }
+            // }
             console.log("finished rendering");
             // console.log('Sending Response:', { recipes, totalPages });  // Debugging line
 
-        } catch (error) {
-            console.error('Error fetching recipes:', error);
-            res.status(500).send('Error fetching recipes');
-        }
+        // } catch (error) {
+        //     console.error('Error fetching recipes:', error);
+        //     res.status(500).send('Error fetching recipes');
+        // }
     },
     
     
@@ -101,4 +101,3 @@ module.exports = {
         res.render('pages/cooking101', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     }
 }
-
