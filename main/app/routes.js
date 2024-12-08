@@ -2,6 +2,9 @@ const express = require('express');
 const router = express.Router();
 const mainController = require('./controllers/main.controller');
 const userController = require('./controllers/user.controller'); // Import user controller
+const calendarController = require('./controllers/calendar.controller');
+const recipeController = require('./controllers/recipe.controller');
+
 
 // Middleware to check if the user is authenticated
 function checkAuthenticated(req, res, next) {
@@ -30,6 +33,11 @@ router.get('/homepage', checkAuthenticated, mainController.showHome);
 
 // Calendar (requires authentication)
 router.get('/calendar', checkAuthenticated, mainController.showCalendar); // Requires user to be logged in
+router.post('/remove-calendar', checkAuthenticated, calendarController.handleRemove); // Requires user to be logged in
+router.post('/get-recipes', checkAuthenticated, recipeController.handleGetRecipe); // Requires user to be logged in
+
+
+///get-recipes
 
 // Favorites (requires authentication)
 router.get('/favorites', checkAuthenticated, mainController.showFavorites); // Requires user to be logged in
@@ -39,6 +47,8 @@ router.get('/finder', checkAuthenticated, mainController.showFinder); // Require
 
 // Add Recipes page (requires authentication)
 router.get('/add-recipes', checkAuthenticated, mainController.showRecipes); // Requires user to be logged in
+router.post('/add-recipes', checkAuthenticated, recipeController.handleAddRecipe); // Requires user to be logged in
+
 
 // User Profile page (requires authentication)
 router.get('/user_profile', checkAuthenticated, mainController.showUserProfile); // Requires user to be logged in

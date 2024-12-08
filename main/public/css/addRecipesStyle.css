@@ -15,10 +15,6 @@ main section {
     /* Golden border around sections */
 }
 
-.new-recipe h2 {
-    color: #2e2d2c;
-}
-
 /* Form styling */
 #add-recipe {
     display: flex;
@@ -53,25 +49,13 @@ textarea {
 }
 
 /* Styling for the input fields using IDs */
-#recipe-name,
-#servings,
-#prep-time,
-#cook-time {
-    width: 100%;
-    /* Full width */
-    padding: 10px;
-    /* Padding inside the input */
-    margin: 10px 0;
-    /* Space above and below */
-    border: 1px solid #ccc;
-    /* Border color */
-    border-radius: 5px;
-    /* Rounded corners */
-    box-sizing: border-box;
-    /* Include padding and border in element's total width and height */
-}
-
-.info-box {
+#recipeName,
+#description,
+#totalTime,
+#prepTime,
+#cookTime,
+#ingredient,
+#directions {
     width: 100%;
     /* Full width */
     padding: 10px;
@@ -121,6 +105,18 @@ textarea {
     font-weight: bold;
 }
 
+.info-box {
+    margin: 0%;
+}
+
+.info-box h4 {
+    margin-top: 0%;
+}
+
+.tag-box {
+    margin: 0%;
+}
+
 .form-btn-box {
     display: flex;
     flex-direction: column;
@@ -128,42 +124,41 @@ textarea {
     justify-content: center;
 }
 
-
-/* Create New Recipe Section */
-.new-recipe {
-    text-align: center;
-    /* Center align content in the calendar section */
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-    /* Add shadow for floating effect */
-    border: 3px solid #C6A03A;
-    /* Golden border around the calendar section */
-    margin-bottom: 10px;
-}
-
-/* User's Other Created Recipes Section */
-.my-recipes {
-    text-align: center;
-    /* Center align content in saved recipes section */
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-    /* Add shadow for floating effect */
-    border: 3px solid #C6A03A;
-    /* Golden border around saved recipes section */
-    margin-top: 0px;
-}
-
-.recipe-cards {
+.ingredient-row {
     display: flex;
-    /* Use flexbox for layout of recipe cards */
-    justify-content: space-around;
-    /* Space out recipe cards evenly */
+    flex-direction: column;
+    gap: 10px;
+    /* Add some space between input and button */
+    margin-bottom: 15px;
+    /* Add space between rows */
 }
 
-.recipe-card {
-    background-color: #f2ddbb;
-    /* Use Soft Orange for recipe card background */
-    padding: 20px;
-    /* Add padding inside recipe cards */
-    width: 150px;
-    /* Set a fixed width for recipe cards */
-    height: 1000px;
+.ingredient-row input[type="text"] {
+    width: 100%;
+    /* Make input fill the container */
+    box-sizing: border-box;
+}
+
+.remove-button {
+    align-self: flex-start;
+    /* Align button to the left */
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 50px;
+}
+
+.direction-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Add some space between input and button */
+    margin-bottom: 15px;
+    /* Add space between rows */
+}
+
+.direction-row input[type="text"] {
+    width: 100%;
+    /* Make input fill the container */
+    box-sizing: border-box;
 }

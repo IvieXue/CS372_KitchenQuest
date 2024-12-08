@@ -41,7 +41,32 @@ userSchema.methods.verifyPassword = async function (password) {
 // Check if the model is already defined, to prevent overwriting
 const User = mongoose.models.User || mongoose.model('User', userSchema); // Check if the model is already defined
 
+// Define Calendar Schema
+const calendarSchema = new mongoose.Schema({
+    userId: { type: String, required: true },
+    date: { type: String, required: true },
+    recipe: { type: [String], required: true }
+}, { timestamps: true });
+
+const Calendar = mongoose.model('Calendar', calendarSchema);
+
+const recipeSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    link: { type: String },
+    description: { type: String, required: true },
+    steps: { type: [String], required: true },
+    ingredients: { type: [String], required: true },
+    totalTime: { type: String, required: true },
+    prepTime: { type: String, required: true },
+    cookTime: { type: String, required: true },
+    tags: { type: [String], required: true },
+    image: { type: String, required: true },
+    creatorId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null }
+}, { timestamps: true });
+
+const Recipe = mongoose.model('Recipe', recipeSchema);
+
 module.exports = {
     connectToDatabase,
-    User,  // Export the User model
+    User, Calendar, Recipe // Export the User model
 };

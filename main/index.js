@@ -23,6 +23,7 @@ connectToDatabase()
     .then(() => {
         // Middleware setup
         app.use(cookieParser());
+        app.use(express.json());
         app.use(session({
             secret: process.env.SECRET,
             resave: false,
