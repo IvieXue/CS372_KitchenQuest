@@ -1,10 +1,14 @@
 /* General Styles */
-body {
-    font-family: 'Cinzel', serif;
-    background-color: #2e2d2c;
-    color: white;
-    margin: 0;
-    padding: 0;
+main section {
+    background-color: #FFF3E6; /* light background for main sections */
+    color: #2e2d2c; /* Dark text color for readability */
+    margin-top: 240px;
+    padding: 20px; /* Add padding inside sections */
+    border-radius: 10px; /* Round corners of sections */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Strong shadow for floating effect */
+    border: 3px solid #C6A03A; /* Golden border around sections */
+    margin-right: auto;
+    margin-left: auto;
 }
 
 /* Top Bar (Header) */

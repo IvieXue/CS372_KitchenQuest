@@ -47,3 +47,28 @@ exports.handleLogout = (req, res) => {
         console.log("logging out.");
     });
 };
+exports.updateProfile = async (req, res) => {
+    try {
+        console.log('Request Body:', req.body); // Log the request body for debugging
+        const { id, name } = req.body; // Destructure to get 'id' and 'name'
+        if (!id) {
+            return res.status(400).json({ message: 'User ID is required' });
+        }
+        if (!name) {
+            return res.status(400).json({ message: 'Name is required' });
+        }
+        // Update the user's name in the database
+        const updatedUser = await User.findByIdAndUpdate(
+            id,
+            { name },
+            { new: true, runValidators: true }
+        );
+        if (!updatedUser) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        res.status(200).json({ message: 'Profile updated successfully', user: updatedUser });
+    } catch (error) {
+        console.error('Error updating profile:', error);
+        res.status(500).json({ message: 'Error updating profile', error });
+    }
+};

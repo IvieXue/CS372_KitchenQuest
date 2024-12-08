@@ -1,3 +1,4 @@
+
 // Sign Up Form Validation
 function validate(event) {
     const name = document.getElementById('signUpName').value;
@@ -11,6 +12,7 @@ function validate(event) {
     if (name === "") {
         alert("Name must not be empty");
         isValid = false;
+
     }
 
     // Validate email
