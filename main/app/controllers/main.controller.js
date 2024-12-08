@@ -1,5 +1,6 @@
 const { Calendar, Recipe } = require('../models/Database');
 
+
 module.exports = {
 
     // show the home page
@@ -51,14 +52,46 @@ module.exports = {
             res.status(500).send("Error fetching calendar data.");
         }
     },
-    
+  
     showFavorites: (req, res) => {
         res.render('pages/favorites', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     },
 
-    showFinder: (req, res) => {
-        const searchQuery = req.query.search || ''; // Extract search query or use empty string
-        res.render('pages/finder', { search: searchQuery, name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
+    showFinder: async (req, res) => {
+        const searchQuery = req.query.search || '';  // Default to empty string if no search term
+        const page = parseInt(req.query.page) || 1;  // Default to page 1 if not provided
+        const limit = 25;  // Number of recipes per page
+        const skip = (page - 1) * limit;
+        
+        console.log("showFinder is here");
+
+      //  try {
+            let query = {$text: { $search: "Ham" }};
+    
+            
+            // // Fetch recipes with pagination and search query if provided
+            const recipes = await Recipe.find(query)  // Use query variable here
+                 .skip(skip)
+                 .limit(limit);
+    
+                // Render the EJS page if it's a regular page request
+                res.render('pages/finder', {
+                    search: searchQuery,  // Include the search term (empty on initial load)
+                    name: req.user.name,
+                    userProfileImage: req.user.userProfileImage,
+                    currentPath: req.path,
+                    recipes // Pass all recipes (or filtered recipes if search term exists)
+                    //totalPages,
+                   // currentPage: page
+                });
+            // }
+            console.log("finished rendering");
+            // console.log('Sending Response:', { recipes, totalPages });  // Debugging line
+
+        // } catch (error) {
+        //     console.error('Error fetching recipes:', error);
+        //     res.status(500).send('Error fetching recipes');
+        // }
     },
 
     showSignUp: (req, res) => {

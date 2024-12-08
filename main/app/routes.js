@@ -1,9 +1,11 @@
+
 const express = require('express');
 const router = express.Router();
 const mainController = require('./controllers/main.controller');
 const userController = require('./controllers/user.controller'); // Import user controller
+const recipeController = require('./controllers/recipe.controller'); // Import user controller
+const favoriteController = require('./controllers/favorites.controller');
 const calendarController = require('./controllers/calendar.controller');
-const recipeController = require('./controllers/recipe.controller');
 
 
 // Middleware to check if the user is authenticated
@@ -44,6 +46,19 @@ router.get('/favorites', checkAuthenticated, mainController.showFavorites); // R
 
 // Finder page (requires authentication)
 router.get('/finder', checkAuthenticated, mainController.showFinder); // Requires user to be logged in
+router.post('/finder', checkAuthenticated, recipeController.searchFinder); // Requires user to be logged in
+
+// Recipes page
+router.get('/recipe/:id', checkAuthenticated, recipeController.showRecipe);
+
+//add/update to favorites
+router.post('/addFavorite', checkAuthenticated, favoriteController.addFavorite);
+router.get('/favorite', checkAuthenticated, favoriteController.getFavorite);
+router.post('/favorite', checkAuthenticated, favoriteController.postFavorite);
+
+
+//add to calendar
+router.post('/calendar', checkAuthenticated, calendarController.addCalendar);
 
 // Add Recipes page (requires authentication)
 router.get('/add-recipes', checkAuthenticated, mainController.showRecipes); // Requires user to be logged in

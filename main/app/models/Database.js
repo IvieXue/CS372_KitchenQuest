@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
@@ -41,6 +42,7 @@ userSchema.methods.verifyPassword = async function (password) {
 // Check if the model is already defined, to prevent overwriting
 const User = mongoose.models.User || mongoose.model('User', userSchema); // Check if the model is already defined
 
+
 // Define Calendar Schema
 const calendarSchema = new mongoose.Schema({
     userId: { type: String, required: true },
@@ -64,9 +66,35 @@ const recipeSchema = new mongoose.Schema({
     creatorId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null }
 }, { timestamps: true });
 
+// Create a text index on the relevant fields
+recipeSchema.index({
+    name: 'text',
+    description: 'text',
+    tags: 'text',         // Add this line to index the tags field for text search
+    steps: 'text',        // Add this line to index the steps field for text search
+    ingredients: 'text'   // Add this line to index the ingredients field for text search
+});
+
 const Recipe = mongoose.model('Recipe', recipeSchema);
+
+
+const favoritesSchema = new mongoose.Schema({
+    userId: { type: String, required: true },
+    recipeIds: { type: [String], required: true }
+}, { timestamps: true });
+
+const Favorite = mongoose.model('Favorite', favoritesSchema);
+
+const calendarSchema = new mongoose.Schema({
+    userId: { type: String, required: true },
+    date: { type: String, required: true },
+    recipe: { type: [String], required: true }
+}, { timestamps: true });
+
+const Calendar = mongoose.model('Calendar', calendarSchema);
+
 
 module.exports = {
     connectToDatabase,
-    User, Calendar, Recipe // Export the User model
+    User, Recipe, Favorite, Calendar // Export the User model
 };
