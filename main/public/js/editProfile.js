@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 id: document.querySelector('#userId').value,
                 name: document.querySelector('#name').value,
                 email: document.querySelector('#email').value,
+
             };
 
             console.log('Form data:', formData); // Log to check the data before sending

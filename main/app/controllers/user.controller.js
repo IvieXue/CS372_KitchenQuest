@@ -6,24 +6,24 @@ exports.showSignUp = (req, res) => {
     res.render('signup', { messages: req.flash() });
 };
 
-// Handle user signup
+//handle signup
 exports.handleSignUp = async (req, res) => {
     const { name, email, password } = req.body;
     try {
         const existingUser = await User.findOne({ email: email });
         if (existingUser) {
             req.flash('error', 'Email already exists');
-            return res.redirect('/signup'); // Stay on the signup page
+            return res.redirect('/signup');  // Stay on the signup page
         }
-
+        
         const newUser = new User({ name, email, password });
         await newUser.save();
         req.flash('success', 'Account created successfully. Please log in.');
-        res.redirect('/login'); // Redirect to login on successful signup
+        res.redirect('/login');  // Redirect to login on successful signup
     } catch (error) {
         console.error("Error signing up:", error);
         req.flash('error', 'An error occurred. Please try again.');
-        res.redirect('/signup'); // Stay on signup page on error
+        res.redirect('/signup');  // Stay on signup page on error
     }
 };
 
@@ -50,7 +50,9 @@ exports.handleLogout = (req, res) => {
 exports.updateProfile = async (req, res) => {
     try {
         console.log('Request Body:', req.body); // Log the request body for debugging
+
         const { id, name, email} = req.body; // Destructure to get 'id' and 'name'
+
         if (!id) {
             return res.status(400).json({ message: 'User ID is required' });
         }

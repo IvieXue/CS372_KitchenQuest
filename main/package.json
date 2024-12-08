@@ -24,8 +24,7 @@
         "mocha": "11.0.1",
         "mongoose": "8.8.1",
         "passport": "0.7.0",
-        "passport-local": "1.0.0",
-        "should": "^13.2.3"
+        "passport-local": "1.0.0"
     },
     "devDependencies": {
         "supertest": "^7.0.0"
