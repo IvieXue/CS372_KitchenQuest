@@ -12,12 +12,12 @@
             <legend>Details</legend>
             <!-- Recipe Name -->
             <label for="recipeName">Recipe Name:</label>
-            <input type="text" id="recipeName" name="recipeName" required>
+            <input type="text" id="recipeName" name="recipeName" placeholder="Recipe Name..." required>
             <!-- Description -->
             <label for="description">Description:</label>
-            <input type="text" id="description" name="description" placeholder="Add Description.." required>
+            <input type="text" id="description" name="description" placeholder="Recipe Description..." required>
             <!-- Total, Prep and Cook Time -->
-            <label for="totalTime">Total Time:</label>
+            <label for="totalTime">Total Time (minutes):</label>
             <input type="number" id="totalTime" name="totalTime" required>
             <label for="prepTime">Prep Time (minutes):</label>
             <input type="number" id="prepTime" name="prepTime" required>
@@ -29,7 +29,7 @@
         <fieldset id="ingredients-fieldset">
             <legend>Ingredients</legend>
             <div id="ingredient-fields">
-                <input type="text" id="ingredient" name="ingredientName[]" placeholder="Ingredient Name.." required>
+                <input type="text" id="ingredient" name="ingredientName[]" placeholder="Ingredient 1..." required>
             </div>
             <button class="button" type="button" id="add-ingredient-btn">Add Ingredient</button>
         </fieldset>
@@ -65,8 +65,7 @@
                 <input type="checkbox" name="tags[]" value="Gluten-free"> Gluten-free<br>
                 <input type="checkbox" name="tags[]" value="Dairy-free"> Dairy-free<br>
                 <input type="checkbox" name="tags[]" value="Shellfish-free"> Shellfish-free<br>
-                <input type="checkbox" name="tags[]" value="Diabetes-friendly">
-                Diabetes-friendly<br>
+                <input type="checkbox" name="tags[]" value="Diabetes-friendly">Diabetes-friendly<br>
                 <input type="checkbox" name="tags[]" value="15 Minutes"> 15 Minutes<br>
                 <input type="checkbox" name="tags[]" value="30 Minutes"> 30 Minutes<br>
                 <input type="checkbox" name="tags[]" value="1 Hour"> 1 Hour<br>
