@@ -221,5 +221,33 @@ module.exports = {
             req.flash('error', 'Failed to add recipe. Please try again.');
             res.redirect('/add-recipes'); // Redirect back to the form
         }
+    },
+
+    showMyRecipes: async (req, res) => {
+        const { page = 1 } = req.body;  // Using req.body for pagination
+        const itemsPerPage = 10;  // Number of recipes per page
+        const skip = (page - 1) * itemsPerPage;
+    
+        const userId = req.user._id;  // Get the current user's ID
+    
+        console.log("req body: ", req.body);
+    
+        // Fetch recipes created by the user (where creatorId matches userId)
+        const recipes = await Recipe.find({ creatorId: userId })
+            .skip(skip)
+            .limit(itemsPerPage);
+    
+        // Get total count for pagination
+        const totalRecipes = await Recipe.countDocuments({ creatorId: userId });
+        const totalPages = Math.ceil(totalRecipes / itemsPerPage);
+    
+        // Send the response with the fetched recipes
+        res.json({
+            recipes,
+            totalPages,
+            currentPage: page,
+        });
     }
+    
+
 }
