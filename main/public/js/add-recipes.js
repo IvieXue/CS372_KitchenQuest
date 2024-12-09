@@ -1,17 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // DOM
+    // Select DOM elements
     const addIngredientBtn = document.getElementById('add-ingredient-btn');
     const addStepBtn = document.getElementById('add-step-btn');
-    //const form = document.getElementById('add-recipe');
 
-    // Monitor default ingredient, step, and note fields
+    // Get default ingredient and step fields
     const ingredientNameInput = document.querySelector('input[name="ingredientName[]"]');
     const stepTextarea = document.querySelector('textarea[name="directions[]"]');
 
-    // Add input event listeners for validation
+    // Add ingredient and steps input event listeners for validation
     ingredientNameInput.addEventListener('input', toggleAddIngredientButton);
     stepTextarea.addEventListener('input', toggleAddStepButton);
 
+    // Functions to toggle add ingredient and add step buttons. Ensures user can only 
+    // add another ingredient or step until the previous input field is filled in. 
     function toggleAddIngredientButton() {
         const ingredientInputs = document.querySelectorAll('input[name="ingredientName[]"]');
         const lastInput = ingredientInputs[ingredientInputs.length - 1];
@@ -24,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         addStepBtn.disabled = lastInput.value.trim() === ''; // Enable only if last step is filled
     }
 
-    // Initial toggle state (in case form loads with empty fields)
+    // Initial button toggle state = off (form loads with empty fields)
     toggleAddIngredientButton();
     toggleAddStepButton();
 
@@ -32,27 +33,29 @@ document.addEventListener('DOMContentLoaded', () => {
     addIngredientBtn.addEventListener('click', addIngredient);
     addStepBtn.addEventListener('click', addStep);
 
+    // Function to add an ingredient to the form
     function addIngredient() {
         const ingredientFieldset = document.getElementById('ingredients-fieldset');
         const ingredientRow = document.createElement('div');
         ingredientRow.classList.add('ingredient-row');
         ingredientRow.innerHTML = `
-            <input type="text" name="ingredientName[]" placeholder="Ingredient Name" required>
-            <button type="button" class="remove-button" onclick="removeField(this)">Remove</button>
+            <input type="text" name="ingredientName[]" placeholder="Next Ingredient" required>
+            <button type="button" class="remove-button button" onclick="removeField(this)">Remove</button>
         `;
         const input = ingredientRow.querySelector('input');
         input.addEventListener('input', toggleAddIngredientButton); // Add event listener to new input
-        ingredientFieldset.insertBefore(ingredientRow, ingredientFieldset.lastElementChild);
+        ingredientFieldset.insertBefore(ingredientRow, ingredientFieldset.lastElementChild); 
         toggleAddIngredientButton(); // Update button state
     }
 
+    // Function to a recipe step to the form
     function addStep() {
         const directionsFieldset = document.getElementById('addStep-fieldset');
         const directionRow = document.createElement('div');
         directionRow.classList.add('direction-row');
         directionRow.innerHTML = `
             <textarea name="directions[]" placeholder="Next Step..." required></textarea>
-            <button type="button" class="remove-button" onclick="removeField(this)">Remove</button>
+            <button type="button" class="remove-button button" onclick="removeField(this)">Remove</button>
         `;
         const textarea = directionRow.querySelector('textarea');
         textarea.addEventListener('input', toggleAddStepButton); // Add event listener to new textarea
@@ -73,7 +76,7 @@ function validateForm(form) {
     const prepTime = form.prepTime.value.trim();
     const cookTime = form.cookTime.value.trim();
 
-    // Check Recipe Details Fields
+    // Ensure form's time fields are not negative or zero
     if (!totalTime || parseFloat(totalTime) <= 0) {
         alert("Total time must be greater than 0!");
         isValid = false;
