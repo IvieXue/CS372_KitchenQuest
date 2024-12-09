@@ -9,10 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const viewSelect = document.getElementById('view-select');
     const resetBtn = document.getElementById('reset-btn');
 
+    const initialView = document.getElementById('initial-view').value;
+
     // Initialize Date variables
     const today = new Date();
     let selectedDay = new Date(today);
-    let currentView = "Monthly";
+    let currentView = initialView || "Monthly";  // Default to Monthly if no view set    
     let year = today.getFullYear();
     let month = today.getMonth();
 
@@ -142,6 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
             recipesData.forEach(([recipeId, recipeName]) => {
                 const mealCard = document.createElement("div");
                 mealCard.classList.add("meal-card");
+                mealCard.dataset.recipeId = recipeId;  // Add the recipeId as a data attribute
 
                 mealCard.innerHTML = `
                     <img src="/images/meal-card-temp.jpg" alt="${recipeName} Image">
@@ -149,14 +152,27 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div>${recipeName}</div>
                         <button class="delete-button" data-recipe-id="${recipeId}">Delete</button>
                     </div>`;
+
                 mealsContainer.appendChild(mealCard);
             });
 
+            // Add event listener to delete buttons
             document.querySelectorAll('.delete-button').forEach(button => {
                 button.addEventListener('click', (e) => {
+                    // Prevent the card click event from triggering
+                    e.stopPropagation();
+
                     const recipeId = e.target.dataset.recipeId;
                     const dbDate = convertToDatabaseFormat(selectedDay);
                     deleteMeal(recipeId, dbDate);
+                });
+            });
+
+            // Add event listener to meal cards (for navigating to recipe page)
+            document.querySelectorAll('.meal-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const recipeId = card.dataset.recipeId;
+                    window.location.href = `/recipe/${recipeId}`; // Navigate to recipe page
                 });
             });
         } else {

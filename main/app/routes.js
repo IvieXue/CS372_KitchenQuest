@@ -32,14 +32,12 @@ router.get('/logout', userController.handleLogout);
 // Define Routes with Authentication Check
 // Home page (requires authentication)
 router.get('/homepage', checkAuthenticated, mainController.showHome);
+router.post('/homepage', checkAuthenticated, recipeController.showMyRecipes);
 
 // Calendar (requires authentication)
 router.get('/calendar', checkAuthenticated, mainController.showCalendar); // Requires user to be logged in
 router.post('/remove-calendar', checkAuthenticated, calendarController.handleRemove); // Requires user to be logged in
 router.post('/get-recipes', checkAuthenticated, recipeController.handleGetRecipe); // Requires user to be logged in
-
-
-///get-recipes
 
 // Favorites (requires authentication)
 router.get('/favorites', checkAuthenticated, mainController.showFavorites); // Requires user to be logged in
