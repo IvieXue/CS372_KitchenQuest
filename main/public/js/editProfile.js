@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = {
                 id: document.querySelector('#userId').value,
                 name: document.querySelector('#name').value,
-                // Add other fields here if needed
+                email: document.querySelector('#email').value,
+
             };
 
             console.log('Form data:', formData); // Log to check the data before sending
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (error) {
                 console.error('Error updating profile:', error);
             }
+            window.location.href = "/user_profile";
         });
     } else {
         console.error('Form element not found');

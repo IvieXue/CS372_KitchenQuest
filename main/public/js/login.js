@@ -35,6 +35,16 @@ function validate(event) {
     if (!isValid) {
         event.preventDefault();  // Prevent form submission
     }
+    app.post('/login', (req, res, next) => {
+        passport.authenticate('local', (err, user, info) => {
+            if (err) return res.status(500).send({ message: 'An unexpected error occurred.' });
+            if (!user) return res.status(401).send(info);
+            req.login(user, (err) => {
+                if (err) return res.status(500).send({ message: 'Login failed.' });
+                return res.status(200).send({ message: 'Login successful', user });
+            });
+        })(req, res, next);
+    });
 
     return isValid;  // Return whether the form is valid
 }

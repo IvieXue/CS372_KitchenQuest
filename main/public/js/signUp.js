@@ -1,4 +1,3 @@
-
 // Sign Up Form Validation
 function validate(event) {
     const name = document.getElementById('signUpName').value;

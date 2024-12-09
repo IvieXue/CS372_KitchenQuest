@@ -119,7 +119,7 @@ module.exports = {
             currentPath: req.path
         });
     },
-      
+  
     showCooking101: (req, res) => {
         res.render('pages/cooking101', { name: req.user.name, userProfileImage: req.user.userProfileImage, currentPath: req.path });
     }
